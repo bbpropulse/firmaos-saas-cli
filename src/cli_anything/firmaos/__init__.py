@@ -1,0 +1,3 @@
+"""Cliente oficial de terminal para o FirmaOS SaaS."""
+
+__version__ = "1.4.0"

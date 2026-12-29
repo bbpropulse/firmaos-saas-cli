@@ -1,0 +1,773 @@
+﻿method,path,in_cli_api,office_mcp_alias,ui_direct,ui_candidates
+POST,/api/v1/auth-hooks/send-email,False,,,
+GET,/api/v1/dashboard/stats,True,,dashboard-service.ts:167,
+POST,/api/v1/hosted-client-portal/{slug}/accept,False,,,hosted-client-portal-service.ts:72
+POST,/api/v1/hosted-client-portal/{slug}/document-request-items/{item_id}/uploads/confirm,True,,,
+POST,/api/v1/hosted-client-portal/{slug}/document-request-items/{item_id}/uploads/prepare,True,,,
+GET,/api/v1/hosted-client-portal/{slug}/document-requests,True,,,hosted-client-portal-service.ts:492
+GET,/api/v1/hosted-client-portal/{slug}/document-submissions/{submission_id}/download,True,,,
+GET,/api/v1/hosted-client-portal/{slug}/documents,True,,,hosted-client-portal-service.ts:82
+GET,/api/v1/hosted-client-portal/{slug}/documents/{document_id}/download,True,,,hosted-client-portal-service.ts:96
+GET,/api/v1/hosted-client-portal/{slug}/fund-statements,True,,,hosted-client-portal-service.ts:86
+GET,/api/v1/hosted-client-portal/{slug}/mcp-connections,False,,,
+POST,/api/v1/hosted-client-portal/{slug}/mcp-connections,False,,,
+DELETE,/api/v1/hosted-client-portal/{slug}/mcp-connections/{connection_id},False,,,
+GET,/api/v1/hosted-client-portal/{slug}/me,True,,,hosted-client-portal-service.ts:68
+GET,/api/v1/hosted-client-portal/{slug}/messages,True,,,"hosted-client-portal-service.ts:270, hosted-client-portal-service.ts:279"
+POST,/api/v1/hosted-client-portal/{slug}/messages,True,,,"hosted-client-portal-service.ts:270, hosted-client-portal-service.ts:279"
+POST,/api/v1/hosted-client-portal/{slug}/messages/read,True,,,hosted-client-portal-service.ts:283
+GET,/api/v1/hosted-client-portal/{slug}/processes,True,,,hosted-client-portal-service.ts:78
+GET,/api/v1/hosted-client-portal/{slug}/updates,True,,,hosted-client-portal-service.ts:171
+POST,/api/v1/hosted-client-portal/{slug}/updates/{update_id}/read,True,,,hosted-client-portal-service.ts:176
+POST,/api/v1/hosted-mcp-oauth/approve,False,,,
+POST,/api/v1/hosted-mcp-oauth/deny,False,,,
+POST,/api/v1/hosted-mcp-oauth/details,False,,,
+POST,/api/v1/internal/hosted-original-checks/{job_id}/complete,False,,,
+POST,/api/v1/internal/hosted-original-checks/{job_id}/source,False,,,
+GET,/api/v1/office/access-control/hosted/operational-teams,True,v1.access_control.organization_chart,hosted-operating-teams.ts:32,
+POST,/api/v1/office/access-control/hosted/operational-teams,True,v1.access_control.create_operating_team,hosted-operating-teams.ts:32,
+PUT,/api/v1/office/access-control/hosted/operational-teams/{team_id},True,v1.access_control.update_operating_team,,
+GET,/api/v1/office/access-control/hosted/organizational-functions,True,v1.access_control.organizational_functions,hosted-operating-teams.ts:56,
+PUT,/api/v1/office/access-control/hosted/organizational-functions/{member_id},True,v1.access_control.set_member_functions,hosted-operating-teams.ts:62,
+GET,/api/v1/office/access-control/hosted/resources/{resource_type}/{resource_id},True,v1.access_control.hosted_record_access,access-control-service.ts:164,
+PUT,/api/v1/office/access-control/hosted/resources/{resource_type}/{resource_id},True,v1.access_control.update_hosted_record_access,access-control-service.ts:164,
+GET,/api/v1/office/access-control/hosted/teams,True,v1.access_control.hosted_teams,hosted-access-teams-service.ts:76,
+POST,/api/v1/office/access-control/hosted/teams,True,v1.access_control.create_hosted_team,hosted-access-teams-service.ts:76,
+PUT,/api/v1/office/access-control/hosted/teams/{team_id},True,v1.access_control.update_hosted_team,,
+GET,/api/v1/office/access-control/hosted/teams/{team_id}/records,True,v1.access_control.hosted_team_records,hosted-access-teams-service.ts:108,
+GET,/api/v1/office/access-profiles/hosted,True,v1.access_profiles.hosted_profiles,"hosted-access-profiles-service.ts:100, hosted-access-profiles-service.ts:112",
+POST,/api/v1/office/access-profiles/hosted,True,v1.access_profiles.create_hosted_profile,"hosted-access-profiles-service.ts:100, hosted-access-profiles-service.ts:112",
+PUT,/api/v1/office/access-profiles/hosted/members/{member_id},True,v1.access_profiles.assign_hosted_profile,hosted-access-profiles-service.ts:127,
+DELETE,/api/v1/office/access-profiles/hosted/{profile_id},True,v1.access_profiles.delete_hosted_profile,"hosted-access-profiles-service.ts:117, hosted-access-profiles-service.ts:122",
+PUT,/api/v1/office/access-profiles/hosted/{profile_id},True,v1.access_profiles.update_hosted_profile,"hosted-access-profiles-service.ts:117, hosted-access-profiles-service.ts:122",
+GET,/api/v1/office/agents/configuration,True,v1.integrations.ai_configuration,,office-agents-service.ts:203
+PUT,/api/v1/office/agents/configuration,True,,,office-agents-service.ts:203
+POST,/api/v1/office/agents/configuration/preview,True,,,office-agents-service.ts:246
+PUT,/api/v1/office/agents/configuration/profile,True,v1.integrations.update_ai_configuration,,
+POST,/api/v1/office/agents/configuration/test,True,v1.integrations.test_ai_connection,,office-agents-service.ts:253
+GET,/api/v1/office/agents/models,True,v1.integrations.ai_models,,office-agents-service.ts:252
+GET,/api/v1/office/analytics/hosted-bottlenecks,True,v1.workspace.work_bottlenecks,,
+GET,/api/v1/office/analytics/hosted-task-productivity,True,v1.workspace.task_productivity,,
+GET,/api/v1/office/analytics/hosted-task-productivity/records,True,v1.workspace.task_productivity_records,,
+GET,/api/v1/office/branding,True,v1.settings.office_branding,"office-branding-service.ts:21, office-branding-service.ts:31",
+PUT,/api/v1/office/branding,True,v1.settings.update_office_branding,"office-branding-service.ts:21, office-branding-service.ts:31",
+GET,/api/v1/office/branding/identity,True,v1.settings.office_branding_identity,,
+PUT,/api/v1/office/branding/identity,True,v1.settings.update_office_branding_identity,,
+PUT,/api/v1/office/branding/logo-file,True,,,
+GET,/api/v1/office/calendar/events,True,v1.calendar.events,"calendar-service.ts:306, calendar-service.ts:382",
+POST,/api/v1/office/calendar/events,True,v1.calendar.create_event,"calendar-service.ts:306, calendar-service.ts:382",
+DELETE,/api/v1/office/calendar/events/{event_id},True,v1.calendar.delete_event,"calendar-service.ts:318, calendar-service.ts:395, calendar-service.ts:411",
+GET,/api/v1/office/calendar/events/{event_id},True,v1.calendar.get_event,"calendar-service.ts:318, calendar-service.ts:395, calendar-service.ts:411",
+PUT,/api/v1/office/calendar/events/{event_id},True,v1.calendar.update_event,"calendar-service.ts:318, calendar-service.ts:395, calendar-service.ts:411",
+GET,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session,True,v1.judicial_sessions.hosted_session_state,,calendar-service.ts:371
+PUT,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session,True,v1.judicial_sessions.configure_hosted_session,,calendar-service.ts:371
+GET,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/evidence,True,v1.judicial_sessions.hosted_outcome_evidence,calendar-service.ts:352,
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/followup-task,True,v1.judicial_sessions.create_hearing_followup_task,,calendar-service.ts:359
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/outcome,True,v1.judicial_sessions.record_hosted_outcome,,
+GET,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/outcome/by-approval/{approval_id},True,v1.judicial_sessions.hosted_outcome_receipt,,
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/outcome/confirm,True,,,calendar-service.ts:365
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/outcome/review,True,,,calendar-service.ts:362
+GET,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/sources,True,v1.judicial_sessions.list_hearing_sources,calendar-service.ts:330,calendar-service.ts:335
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/sources,True,v1.judicial_sessions.bind_hearing_source,calendar-service.ts:330,calendar-service.ts:335
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/sources/decision,True,v1.judicial_sessions.decide_hearing_source,,
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/sources/decision/confirm,True,,,calendar-service.ts:341
+POST,/api/v1/office/calendar/events/{event_id}/hosted-judicial-session/sources/decision/review,True,,,calendar-service.ts:338
+GET,/api/v1/office/calendar/events/{event_id}/imported-hearing-history,True,v1.judicial_sessions.imported_hearing_history,,
+GET,/api/v1/office/clients,True,v1.clients.list,clients-service.ts:375,clients-service.ts:328
+POST,/api/v1/office/clients,True,v1.clients.create,clients-service.ts:375,clients-service.ts:328
+GET,/api/v1/office/clients/birthdays,True,v1.clients.birthdays,,clients-service.ts:406
+GET,/api/v1/office/clients/count,True,,clients-service.ts:338,
+POST,/api/v1/office/clients/identity-review,True,v1.clients.preview_hosted_identity,clients-service.ts:299,
+DELETE,/api/v1/office/clients/{client_id},True,v1.clients.delete,"clients-service.ts:352, clients-service.ts:393, clients-service.ts:412","clients-service.ts:467, clients-service.ts:495, hosted-client-matters-service.ts:90"
+GET,/api/v1/office/clients/{client_id},True,v1.clients.get,"clients-service.ts:352, clients-service.ts:393, clients-service.ts:412","clients-service.ts:467, clients-service.ts:495, hosted-client-matters-service.ts:90"
+PUT,/api/v1/office/clients/{client_id},True,v1.clients.update,"clients-service.ts:352, clients-service.ts:393, clients-service.ts:412","clients-service.ts:467, clients-service.ts:495, hosted-client-matters-service.ts:90"
+GET,/api/v1/office/clients/{client_id}/archive-preview,True,v1.clients.archive_preview,clients-service.ts:369,
+GET,/api/v1/office/clients/{client_id}/consolidations,True,v1.clients.consolidation_history,,person-consolidations-service.ts:53
+POST,/api/v1/office/clients/{client_id}/consolidations,True,v1.clients.apply_consolidation,,person-consolidations-service.ts:53
+POST,/api/v1/office/clients/{client_id}/consolidations/candidates,True,v1.clients.consolidation_candidates,,
+POST,/api/v1/office/clients/{client_id}/consolidations/preview,True,v1.clients.consolidation_preview,,
+POST,/api/v1/office/clients/{client_id}/consolidations/{decision_id}/undo,True,v1.clients.undo_consolidation,,
+GET,/api/v1/office/clients/{client_id}/contacts,True,v1.clients.contacts,,
+POST,/api/v1/office/clients/{client_id}/contacts,True,v1.clients.create_contact,,
+DELETE,/api/v1/office/clients/{client_id}/contacts/{contact_id},True,v1.clients.remove_contact,,
+PUT,/api/v1/office/clients/{client_id}/contacts/{contact_id},True,v1.clients.update_contact,,
+GET,/api/v1/office/clients/{client_id}/detail,True,v1.clients.detail,clients-service.ts:362,
+DELETE,/api/v1/office/clients/{client_id}/hosted-portal,True,v1.portal.revoke_hosted_access,,
+GET,/api/v1/office/clients/{client_id}/hosted-portal,True,v1.portal.hosted_access_status,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal,True,,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/delivery,True,v1.portal.deliver_hosted_invitation,,
+GET,/api/v1/office/clients/{client_id}/hosted-portal/document-requests,True,v1.portal.hosted_document_requests,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/document-requests,True,v1.portal.request_hosted_documents,,
+GET,/api/v1/office/clients/{client_id}/hosted-portal/document-requests/work-options,True,v1.portal.hosted_document_request_work_options,,
+GET,/api/v1/office/clients/{client_id}/hosted-portal/document-submissions/{submission_id}/download,True,v1.portal.download_hosted_submission,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/document-submissions/{submission_id}/review,True,v1.portal.review_hosted_submission,,
+GET,/api/v1/office/clients/{client_id}/hosted-portal/email,True,v1.portal.hosted_invitation_email_status,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/email,True,,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/manual-link/issue,True,,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/manual-link/preview,True,,,
+GET,/api/v1/office/clients/{client_id}/hosted-portal/messages,True,v1.portal.hosted_messages,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/messages,True,v1.portal.send_hosted_message,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/messages/read,True,v1.portal.mark_hosted_messages_read,,
+GET,/api/v1/office/clients/{client_id}/hosted-portal/updates,True,v1.portal.hosted_updates,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/updates,True,v1.portal.publish_hosted_update,,
+POST,/api/v1/office/clients/{client_id}/hosted-portal/updates/{update_id}/revoke,True,v1.portal.revoke_hosted_update,,
+GET,/api/v1/office/clients/{client_id}/legal-matters,True,v1.legal_matters.hosted_client_matters,,
+POST,/api/v1/office/clients/{client_id}/legal-matters,True,v1.legal_matters.create_hosted_client_matter,,
+GET,/api/v1/office/clients/{client_id}/legal-matters/{matter_id},True,v1.legal_matters.hosted_client_matter,,
+PUT,/api/v1/office/clients/{client_id}/legal-matters/{matter_id},True,v1.legal_matters.update_hosted_client_matter,,
+GET,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/assignees,True,v1.legal_matters.hosted_matter_assignees,,
+PUT,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/assignees,True,v1.legal_matters.set_hosted_matter_assignees,,
+GET,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/checklist,True,v1.legal_matters.hosted_checklist,,
+POST,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/checklist,True,v1.legal_matters.create_hosted_checklist_item,,
+GET,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/checklist/evidence,True,v1.legal_matters.hosted_checklist_evidence,,
+DELETE,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/checklist/{item_id},True,v1.legal_matters.remove_hosted_checklist_item,,
+GET,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/checklist/{item_id},True,v1.legal_matters.hosted_checklist_item,,
+PUT,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/checklist/{item_id},True,v1.legal_matters.update_hosted_checklist_item,,
+GET,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/deliverables,True,v1.legal_matters.hosted_deliverables,,
+POST,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/deliverables,True,v1.legal_matters.create_hosted_deliverable,,
+DELETE,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/deliverables/{deliverable_id},True,v1.legal_matters.remove_hosted_deliverable,,
+GET,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/deliverables/{deliverable_id},True,v1.legal_matters.hosted_deliverable,,
+PUT,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/deliverables/{deliverable_id},True,v1.legal_matters.update_hosted_deliverable,,
+POST,/api/v1/office/clients/{client_id}/legal-matters/{matter_id}/deliverables/{deliverable_id}/transition,True,v1.legal_matters.transition_hosted_deliverable,,
+DELETE,/api/v1/office/clients/{client_id}/private-vault/{provider},False,,,
+PUT,/api/v1/office/clients/{client_id}/private-vault/{provider},False,,,
+POST,/api/v1/office/clients/{client_id}/private-vault/{provider}/reveal,False,,,
+POST,/api/v1/office/controladoria/calculator,True,v1.controladoria.calculate,controladoria-service.ts:894,
+GET,/api/v1/office/controladoria/legal-calendars,True,,"controladoria-service.ts:909, controladoria-service.ts:934",
+GET,/api/v1/office/controladoria/legal-calendars/{calendar_id}/hosted-exceptions,True,v1.controladoria.hosted_calendar_exceptions,controladoria-service.ts:985,
+GET,/api/v1/office/controladoria/metrics,True,v1.controladoria.metrics,controladoria-service.ts:1285,
+GET,/api/v1/office/controladoria/metrics/records,True,v1.controladoria.hosted_metric_records,controladoria-service.ts:1273,
+GET,/api/v1/office/crm/board,True,v1.crm.board,crm-service.ts:1142,
+GET,/api/v1/office/crm/cases,True,v1.crm.cases,"crm-service.ts:1152, crm-service.ts:1250",
+POST,/api/v1/office/crm/cases,True,v1.crm.create_case,"crm-service.ts:1152, crm-service.ts:1250",
+GET,/api/v1/office/crm/cases/{case_id},True,v1.crm.get_case,"crm-service.ts:1252, crm-service.ts:1254",
+PUT,/api/v1/office/crm/cases/{case_id},True,v1.crm.update_case,"crm-service.ts:1252, crm-service.ts:1254",
+POST,/api/v1/office/crm/cases/{case_id}/archive,True,v1.crm.archive_case,crm-service.ts:1263,
+GET,/api/v1/office/crm/cases/{case_id}/entries,True,v1.crm.entries,"crm-service.ts:1278, crm-service.ts:1285, crm-service.ts:1323",
+POST,/api/v1/office/crm/cases/{case_id}/entries,True,v1.crm.add_entry,"crm-service.ts:1278, crm-service.ts:1285, crm-service.ts:1323",
+GET,/api/v1/office/crm/cases/{case_id}/inbox-notes,True,v1.inbox.case_notes,crm-service.ts:1282,
+GET,/api/v1/office/crm/cases/{case_id}/messages,True,v1.inbox.case_messages,crm-service.ts:1291,crm-service.ts:1317
+POST,/api/v1/office/crm/cases/{case_id}/messages,True,v1.inbox.send_case_message,crm-service.ts:1291,crm-service.ts:1317
+GET,/api/v1/office/crm/cases/{case_id}/messages/requests/{request_id},True,v1.inbox.case_message_request_receipt,,
+GET,/api/v1/office/crm/cases/{case_id}/messages/{message_id}/attachments/{attachment_id},True,v1.inbox.download_case_attachment,crm-service.ts:1309,
+POST,/api/v1/office/crm/cases/{case_id}/messages/{message_id}/attachments/{attachment_id}/prepare,True,v1.inbox.prepare_case_attachment,crm-service.ts:1301,
+POST,/api/v1/office/crm/cases/{case_id}/messages/{message_id}/retry,True,v1.inbox.retry_case_message,,crm-service.ts:1320
+PUT,/api/v1/office/crm/cases/{case_id}/move,True,v1.crm.move_case,crm-service.ts:1256,
+GET,/api/v1/office/crm/companies/{company_id}/representing-contacts,True,v1.crm.representing_contacts,,
+GET,/api/v1/office/crm/contacts,True,v1.crm.contacts,"crm-service.ts:984, crm-service.ts:988",
+POST,/api/v1/office/crm/contacts,True,v1.crm.create_contact,"crm-service.ts:984, crm-service.ts:988",
+POST,/api/v1/office/crm/contacts/from-person,True,v1.crm.contact_from_person,,
+GET,/api/v1/office/crm/contacts/{contact_id},True,v1.crm.get_contact,"crm-service.ts:986, crm-service.ts:990",
+PUT,/api/v1/office/crm/contacts/{contact_id},True,v1.crm.update_contact,"crm-service.ts:986, crm-service.ts:990",
+POST,/api/v1/office/crm/contacts/{contact_id}/archive,True,v1.crm.archive_contact,crm-service.ts:992,
+GET,/api/v1/office/crm/contacts/{contact_id}/directory-candidates,True,v1.crm.directory_candidates,,
+GET,/api/v1/office/crm/contacts/{contact_id}/person-links,True,v1.crm.contact_person_links,,
+POST,/api/v1/office/crm/contacts/{contact_id}/person-links,True,v1.crm.confirm_contact_person,,
+POST,/api/v1/office/crm/contacts/{contact_id}/person-links/{link_id}/revoke,True,v1.crm.revoke_contact_person,,
+GET,/api/v1/office/crm/contacts/{contact_id}/represented-companies,True,v1.crm.represented_companies,,
+POST,/api/v1/office/crm/contacts/{contact_id}/represented-companies,True,v1.crm.confirm_company_link,,
+GET,/api/v1/office/crm/contacts/{contact_id}/represented-companies/options,True,v1.crm.represented_company_options,,
+POST,/api/v1/office/crm/contacts/{contact_id}/represented-companies/{link_id}/revoke,True,v1.crm.revoke_company_link,,
+GET,/api/v1/office/crm/funnels,True,v1.crm.pipelines,crm-service.ts:1112,crm-service.ts:1108
+GET,/api/v1/office/crm/hosted-attachments/pending,True,v1.inbox.pending_attachments,crm-service.ts:1294,
+GET,/api/v1/office/crm/hosted-channels,True,v1.integrations.crm_channels,,"hosted-crm-channels-service.ts:128, hosted-crm-channels-service.ts:210, hosted-crm-channels-service.ts:252"
+POST,/api/v1/office/crm/hosted-channels,True,,,"hosted-crm-channels-service.ts:128, hosted-crm-channels-service.ts:210, hosted-crm-channels-service.ts:252"
+POST,/api/v1/office/crm/hosted-channels/baileys,True,v1.integrations.create_baileys_phone,,"hosted-crm-channels-service.ts:131, hosted-crm-channels-service.ts:168"
+POST,/api/v1/office/crm/hosted-channels/destinations,True,v1.integrations.prepare_crm_channel_destinations,,hosted-crm-channels-service.ts:250
+GET,/api/v1/office/crm/hosted-channels/openwa-allocations,True,,,hosted-crm-channels-service.ts:243
+POST,/api/v1/office/crm/hosted-channels/zernio/accounts,True,,,hosted-crm-channels-service.ts:248
+PUT,/api/v1/office/crm/hosted-channels/{channel_id},True,,,hosted-crm-channels-service.ts:254
+POST,/api/v1/office/crm/hosted-channels/{channel_id}/baileys,True,,,hosted-crm-channels-service.ts:198
+PUT,/api/v1/office/crm/hosted-channels/{channel_id}/baileys/destination,True,v1.integrations.update_baileys_destination,,hosted-crm-channels-service.ts:183
+POST,/api/v1/office/crm/hosted-channels/{channel_id}/baileys/session,True,v1.integrations.manage_baileys_session,,
+GET,/api/v1/office/crm/hosted-channels/{channel_id}/baileys/status,True,v1.integrations.baileys_phone_status,,
+POST,/api/v1/office/crm/hosted-channels/{channel_id}/openwa-pairing,True,,,hosted-crm-channels-service.ts:235
+GET,/api/v1/office/crm/hosted-channels/{channel_id}/openwa-status,True,,,hosted-crm-channels-service.ts:215
+POST,/api/v1/office/crm/hosted-channels/{channel_id}/receiving,True,v1.integrations.activate_crm_channel_receiving,,hosted-crm-channels-service.ts:256
+POST,/api/v1/office/crm/hosted-channels/{channel_id}/revoke,True,v1.integrations.revoke_crm_channel,,hosted-crm-channels-service.ts:258
+GET,/api/v1/office/crm/hosted-channels/{channel_id}/zernio-status,True,v1.integrations.zernio_channel_status,,hosted-crm-channels-service.ts:226
+POST,/api/v1/office/crm/hosted-funnels,True,v1.crm.create_sales_funnel,crm-service.ts:1110,
+GET,/api/v1/office/crm/hosted-inbox,True,v1.inbox.hosted_conversations,crm-service.ts:1280,
+PUT,/api/v1/office/crm/hosted-inbox/{case_id}/{conversation_id}/read,True,v1.inbox.mark_hosted_conversation_read,crm-service.ts:1288,
+POST,/api/v1/office/crm/journey-acquisition/configure,True,v1.crm.configure_media_account,,
+POST,/api/v1/office/crm/journey-acquisition/origin,True,v1.crm.acquisition_origin,,
+POST,/api/v1/office/crm/journey-acquisition/preview,True,v1.crm.preview_acquisition,,
+POST,/api/v1/office/crm/journey-acquisition/reconcile,True,v1.crm.reconcile_ad_costs,,
+POST,/api/v1/office/crm/journey-agents/commands,True,v1.crm.configure_agents,,
+GET,/api/v1/office/crm/journey-agents/configuration,True,v1.crm.agent_configuration,,
+GET,/api/v1/office/crm/journey-agents/inbox/{case_id}/{conversation_id},True,v1.inbox.agent_guidance,crm-service.ts:1406,
+POST,/api/v1/office/crm/journey-agents/preview,True,v1.crm.preview_agent_routing,crm-service.ts:1411,
+GET,/api/v1/office/crm/journey-apps/contract,True,,crm-service.ts:1414,
+POST,/api/v1/office/crm/journey-audiences/command,True,v1.crm.simulate_audience,,
+POST,/api/v1/office/crm/journey-audiences/get,True,v1.crm.audience_simulation,,
+POST,/api/v1/office/crm/journey-automations/cancel,True,v1.crm.cancel_automation_wait,,
+POST,/api/v1/office/crm/journey-automations/configure,True,v1.crm.configure_automation_rule,,
+POST,/api/v1/office/crm/journey-automations/executions,True,v1.crm.automation_executions,,
+POST,/api/v1/office/crm/journey-automations/review,True,v1.crm.review_automation_execution,,
+POST,/api/v1/office/crm/journey-automations/schedule,True,v1.crm.schedule_automation_rule,,
+POST,/api/v1/office/crm/journey-automations/simulate,True,v1.crm.simulate_automation_rule,,
+POST,/api/v1/office/crm/journey-billing/adjust,True,v1.crm.adjust_installment,,
+POST,/api/v1/office/crm/journey-billing/charge,True,v1.crm.issue_contract_charge,,
+POST,/api/v1/office/crm/journey-billing/delivery,True,v1.crm.review_charge_delivery,,
+POST,/api/v1/office/crm/journey-billing/preview,True,v1.crm.preview_contract_title,,
+POST,/api/v1/office/crm/journey-billing/settle,True,v1.crm.reconcile_installment,,
+POST,/api/v1/office/crm/journey-billing/sync,True,v1.crm.sync_contract_charge,,
+POST,/api/v1/office/crm/journey-billing/title,True,v1.crm.approve_contract_title,,
+POST,/api/v1/office/crm/journey-documents/checklist,True,v1.crm.participant_checklist,,
+POST,/api/v1/office/crm/journey-documents/download,True,v1.crm.read_document_version,,
+POST,/api/v1/office/crm/journey-documents/link,True,v1.crm.link_participant_document,,
+POST,/api/v1/office/crm/journey-documents/review,True,v1.crm.review_participant_document,,
+POST,/api/v1/office/crm/journey-media-ads/activate,True,v1.crm.activate_media_ad,,
+POST,/api/v1/office/crm/journey-media-ads/authorize,True,v1.crm.authorize_media_budget,,
+POST,/api/v1/office/crm/journey-media-ads/create,True,v1.crm.create_paused_ad_step,,
+POST,/api/v1/office/crm/journey-media-ads/get,True,v1.crm.media_ad,,
+POST,/api/v1/office/crm/journey-media-ads/pause,True,v1.crm.pause_media_ad,,
+POST,/api/v1/office/crm/journey-media-ads/prepare,True,v1.crm.prepare_media_ad,,
+POST,/api/v1/office/crm/journey-media-ads/preview,True,v1.crm.preview_media_ad,,
+POST,/api/v1/office/crm/journey-media-ads/sync,True,v1.crm.sync_media_ad,,
+POST,/api/v1/office/crm/journey-operations/link,True,v1.crm.confirm_case_link,,
+POST,/api/v1/office/crm/journey-operations/pause,True,v1.crm.pause_capacity,,
+GET,/api/v1/office/crm/journey-operations/pending,True,v1.crm.pending_operations,crm-service.ts:1399,
+POST,/api/v1/office/crm/journey-operations/preview,True,v1.crm.preview_case_link,crm-service.ts:1397,
+GET,/api/v1/office/crm/journey-operations/receipts/{request_id},True,v1.crm.operation_receipt,crm-service.ts:1401,
+POST,/api/v1/office/crm/journey-operations/reconcile,True,v1.crm.reconcile_operation,,
+GET,/api/v1/office/crm/journey-operations/services,True,v1.crm.service_catalog,,
+POST,/api/v1/office/crm/journey-operations/services/commands,True,v1.crm.configure_service,,
+POST,/api/v1/office/crm/journey-operations/services/preview,True,v1.crm.preview_service,crm-service.ts:1394,
+POST,/api/v1/office/crm/journey-operations/services/templates,True,v1.crm.configure_service_template,,
+POST,/api/v1/office/crm/journey-operations/transfer,True,v1.crm.transfer_case,,
+POST,/api/v1/office/crm/journey-packages/advance,True,v1.crm.advance_commercial_cycle,,
+POST,/api/v1/office/crm/journey-packages/download,True,v1.crm.read_package_component,,
+POST,/api/v1/office/crm/journey-packages/get,True,v1.crm.signature_package,,
+POST,/api/v1/office/crm/journey-packages/invite,True,v1.crm.record_package_invite,,
+POST,/api/v1/office/crm/journey-packages/issue,True,v1.crm.issue_signature_package,,
+POST,/api/v1/office/crm/journey-packages/preview,True,v1.crm.preview_signature_package,,
+POST,/api/v1/office/crm/journey-packages/revoke,True,v1.crm.revoke_signature_package,,
+POST,/api/v1/office/crm/journey-packages/verify,True,v1.crm.verify_package_signature,,
+GET,/api/v1/office/crm/journey-pilot,True,v1.crm.pilot_status,"crm-service.ts:1369, crm-service.ts:1372",
+POST,/api/v1/office/crm/journey-pilot,True,v1.crm.pilot_decision,"crm-service.ts:1369, crm-service.ts:1372",
+POST,/api/v1/office/crm/journey-pipeline/command,True,v1.crm.change_pipeline_card,,
+POST,/api/v1/office/crm/journey-pipeline/export,True,v1.crm.export_pipeline_cards,,
+POST,/api/v1/office/crm/journey-pipeline/get,True,v1.crm.pipeline_cards,,
+POST,/api/v1/office/crm/journey-pipeline/views,True,v1.crm.change_pipeline_view,,
+POST,/api/v1/office/crm/journey-protocols/command,True,v1.crm.change_protocol,,
+POST,/api/v1/office/crm/journey-protocols/get,True,v1.crm.read_protocol,,
+POST,/api/v1/office/crm/journey-protocols/list,True,v1.crm.protocol_queues,,
+POST,/api/v1/office/crm/journey-protocols/search,True,v1.crm.search_conversation_history,,
+GET,/api/v1/office/crm/journey-providers,True,,"crm-service.ts:1376, crm-service.ts:1378",
+PUT,/api/v1/office/crm/journey-providers,True,,"crm-service.ts:1376, crm-service.ts:1378",
+GET,/api/v1/office/crm/journey-providers/diagnostics,True,v1.crm.provider_diagnostics,,
+POST,/api/v1/office/crm/journey-providers/limits,True,v1.crm.configure_provider_limits,,
+POST,/api/v1/office/crm/journey-providers/private-target,False,,,
+POST,/api/v1/office/crm/journey-providers/review,True,v1.crm.review_provider,,
+POST,/api/v1/office/crm/journey-providers/run,True,,crm-service.ts:1380,
+GET,/api/v1/office/crm/journey-providers/setup,True,v1.crm.provider_setup,,
+POST,/api/v1/office/crm/journey-providers/test,True,v1.crm.test_provider,,
+POST,/api/v1/office/crm/journey-schedule/attendance,True,v1.crm.record_attendance,,
+POST,/api/v1/office/crm/journey-schedule/availability,True,v1.crm.schedule_availability,,
+POST,/api/v1/office/crm/journey-schedule/book,True,v1.crm.book_meeting,,
+POST,/api/v1/office/crm/journey-schedule/notice,True,v1.crm.manage_meeting_notice,,
+POST,/api/v1/office/crm/journey-schedule/policy,True,v1.crm.configure_schedule,,
+POST,/api/v1/office/crm/journey-schedule/wait,True,v1.crm.manage_case_wait,,
+GET,/api/v1/office/crm/journey/{environment},True,,crm-service.ts:1430,
+POST,/api/v1/office/crm/journey/{environment}/commands,True,,,
+GET,/api/v1/office/crm/journey/{environment}/evaluations,True,,crm-service.ts:1427,
+POST,/api/v1/office/crm/journey/{environment}/sales-export,True,,crm-service.ts:1419,
+GET,/api/v1/office/crm/people/{person_id}/contacts,True,v1.crm.person_contacts,,
+GET,/api/v1/office/deadlines/hosted,True,v1.deadlines.hosted_deadlines,,"hosted-deadlines-service.ts:89, hosted-deadlines-service.ts:220, hosted-deadlines-service.ts:262"
+POST,/api/v1/office/deadlines/hosted,True,v1.deadlines.create_hosted_deadline,,"hosted-deadlines-service.ts:89, hosted-deadlines-service.ts:220, hosted-deadlines-service.ts:262"
+GET,/api/v1/office/deadlines/hosted/agenda/actions,True,v1.deadlines.legal_agenda,,hosted-deadlines-service.ts:193
+POST,/api/v1/office/deadlines/hosted/agenda/actions/{action_id}/acknowledge,True,v1.deadlines.acknowledge_legal_action,,hosted-deadlines-service.ts:206
+GET,/api/v1/office/deadlines/hosted/agenda/actions/{action_id}/source-review,True,v1.deadlines.review_action_source,,hosted-deadlines-service.ts:165
+POST,/api/v1/office/deadlines/hosted/agenda/actions/{action_id}/source-review/resume,True,v1.deadlines.resume_reviewed_action,,hosted-deadlines-service.ts:173
+GET,/api/v1/office/deadlines/hosted/assignees,True,v1.deadlines.hosted_deadline_assignees,,hosted-deadlines-service.ts:234
+POST,/api/v1/office/deadlines/hosted/from-publication/{publication_id},True,v1.deadlines.create_hosted_deadline_from_publication,,hosted-deadlines-service.ts:251
+GET,/api/v1/office/deadlines/hosted/{identifier},True,v1.deadlines.hosted_deadline,,hosted-deadlines-service.ts:246
+POST,/api/v1/office/deadlines/hosted/{identifier}/assign,True,v1.deadlines.assign_hosted_deadline,,hosted-deadlines-service.ts:302
+POST,/api/v1/office/deadlines/hosted/{identifier}/complete,True,v1.deadlines.complete_hosted_deadline,,hosted-deadlines-service.ts:273
+POST,/api/v1/office/deadlines/hosted/{identifier}/start,True,v1.deadlines.start_hosted_deadline,,hosted-deadlines-service.ts:289
+GET,/api/v1/office/deliverable-reviews,True,v1.workspace.deliverable_reviews,hosted-deliverable-reviews-service.ts:40,
+GET,/api/v1/office/documents,True,v1.documents.list,documents-service.ts:321,"documents-service.ts:299, hosted-client-portal-service.ts:82"
+POST,/api/v1/office/documents/confirm-upload,True,v1.documents.confirm_upload,documents-service.ts:432,
+POST,/api/v1/office/documents/uploads/mcp/admit,True,,,
+POST,/api/v1/office/documents/uploads/mcp/direct,True,v1.documents.upload_mcp,,
+POST,/api/v1/office/documents/uploads/mcp/finish,True,,,
+POST,/api/v1/office/documents/uploads/mcp/prepare,True,v1.documents.prepare_hosted_upload,,
+POST,/api/v1/office/documents/uploads/mcp/{upload_id}/complete,True,v1.documents.complete_mcp_upload,,
+POST,/api/v1/office/documents/uploads/mcp/{upload_id}/parts,True,v1.documents.upload_mcp_part,,
+GET,/api/v1/office/documents/uploads/mcp/{upload_id}/status,True,v1.documents.upload_mcp_status,,
+POST,/api/v1/office/documents/uploads/prepare,True,,documents-service.ts:373,
+DELETE,/api/v1/office/documents/{document_id},True,v1.documents.trash,"documents-service.ts:310, documents-service.ts:333, documents-service.ts:543",
+GET,/api/v1/office/documents/{document_id},True,v1.documents.get,"documents-service.ts:310, documents-service.ts:333, documents-service.ts:543",
+PUT,/api/v1/office/documents/{document_id},True,v1.documents.update,"documents-service.ts:310, documents-service.ts:333, documents-service.ts:543",
+GET,/api/v1/office/documents/{document_id}/download,True,v1.documents.download,documents-service.ts:456,hosted-client-portal-service.ts:96
+GET,/api/v1/office/documents/{document_id}/integrity,True,v1.documents.hosted_original_integrity,documents-service.ts:502,
+GET,/api/v1/office/documents/{document_id}/integrity/checks/{job_id},True,v1.documents.hosted_integrity_check,documents-service.ts:535,
+POST,/api/v1/office/documents/{document_id}/integrity/verify,True,v1.documents.verify_hosted_original_integrity,"documents-service.ts:518, documents-service.ts:527",
+GET,/api/v1/office/documents/{document_id}/original-file,True,,,
+GET,/api/v1/office/documents/{document_id}/portal-publication,True,v1.portal.document_publication_context,,hosted-client-portal-service.ts:368
+PUT,/api/v1/office/documents/{document_id}/portal-publication,True,v1.portal.set_hosted_document_publication,,hosted-client-portal-service.ts:368
+POST,/api/v1/office/documents/{document_id}/restore,True,v1.documents.restore,,documents-service.ts:554
+POST,/api/v1/office/documents/{document_id}/review,True,v1.documents.review,documents-service.ts:480,
+GET,/api/v1/office/documents/{document_id}/versions,True,v1.documents.versions,documents-service.ts:464,
+GET,/api/v1/office/email-settings/hosted,True,v1.settings.hosted_email_identity,,"hosted-email-identity-service.ts:51, hosted-email-identity-service.ts:69"
+PUT,/api/v1/office/email-settings/hosted,True,v1.settings.update_hosted_email_identity,,"hosted-email-identity-service.ts:51, hosted-email-identity-service.ts:69"
+POST,/api/v1/office/email-settings/hosted/send-test,True,,,hosted-email-identity-service.ts:72
+GET,/api/v1/office/email-settings/hosted/send-test/plan,True,v1.integrations.plan_email_sender_test,,
+POST,/api/v1/office/email-settings/hosted/send-test/profile,True,v1.integrations.test_email_sender,,
+GET,/api/v1/office/email-settings/hosted/send-test/{request_id},True,v1.integrations.email_sender_test_receipt,,
+GET,/api/v1/office/external-mcp-connections,True,v1.integrations.external_mcp_connections,,"hosted-external-mcp-service.ts:49, hosted-external-mcp-service.ts:68, hosted-external-mcp-service.ts:71"
+POST,/api/v1/office/external-mcp-connections,True,,,"hosted-external-mcp-service.ts:49, hosted-external-mcp-service.ts:68, hosted-external-mcp-service.ts:71"
+PUT,/api/v1/office/external-mcp-connections/{connection_id},True,,,hosted-external-mcp-service.ts:89
+PUT,/api/v1/office/external-mcp-connections/{connection_id}/details,True,v1.integrations.update_external_mcp_details,,hosted-external-mcp-service.ts:79
+POST,/api/v1/office/external-mcp-connections/{connection_id}/read-tool,True,,,hosted-external-mcp-service.ts:103
+POST,/api/v1/office/external-mcp-connections/{connection_id}/read-tool/profile,True,v1.integrations.read_approved_external_mcp_tool,,
+POST,/api/v1/office/external-mcp-connections/{connection_id}/revoke,True,v1.integrations.revoke_external_mcp_connection,,
+POST,/api/v1/office/external-mcp-connections/{connection_id}/test,True,v1.integrations.test_external_mcp_connection,,
+POST,/api/v1/office/fee-payments,True,v1.finance.record_fee_payment,"fee-payments-service.ts:72, hosted-fees-service.ts:199",
+GET,/api/v1/office/fee-payments/fee/{fee_id}/payments,True,v1.finance.fee_payment_list,"fee-payments-service.ts:41, hosted-fees-service.ts:196",
+GET,/api/v1/office/fee-payments/{payment_id},True,v1.finance.fee_payment_detail,"fee-payments-service.ts:57, fee-payments-service.ts:90, fee-payments-service.ts:110",
+POST,/api/v1/office/fee-payments/{payment_id}/reverse,True,v1.finance.reverse_fee_payment,"fee-payments-service.ts:129, hosted-fees-service.ts:202",
+GET,/api/v1/office/fees,True,v1.finance.list_fees,"fees-service.ts:124, hosted-fees-service.ts:162, hosted-fees-service.ts:174",fees-service.ts:95
+POST,/api/v1/office/fees,True,v1.finance.create_fee,"fees-service.ts:124, hosted-fees-service.ts:162, hosted-fees-service.ts:174",fees-service.ts:95
+GET,/api/v1/office/fees/hosted-accounts,True,v1.finance.fee_receipt_accounts,"hosted-fees-service.ts:189, hosted-fees-service.ts:192",
+POST,/api/v1/office/fees/hosted-accounts,True,v1.finance.create_fee_receipt_account,"hosted-fees-service.ts:189, hosted-fees-service.ts:192",
+POST,/api/v1/office/fees/hosted-duplicate-preview,True,v1.finance.preview_hosted_fee_duplicates,,
+POST,/api/v1/office/fees/hosted-installments,True,v1.finance.create_fee_installments,hosted-fees-service.ts:178,
+GET,/api/v1/office/fees/hosted-processes,True,v1.finance.fee_process_options,hosted-fees-service.ts:171,
+DELETE,/api/v1/office/fees/{fee_id},True,v1.finance.cancel_fee,"fees-service.ts:109, fees-service.ts:145, fees-service.ts:165, hosted-fees-service.ts:165, hosted-fees-service.ts:181, hosted-fees-service.ts:185",
+GET,/api/v1/office/fees/{fee_id},True,v1.finance.fee,"fees-service.ts:109, fees-service.ts:145, fees-service.ts:165, hosted-fees-service.ts:165, hosted-fees-service.ts:181, hosted-fees-service.ts:185",
+PUT,/api/v1/office/fees/{fee_id},True,v1.finance.update_fee,"fees-service.ts:109, fees-service.ts:145, fees-service.ts:165, hosted-fees-service.ts:165, hosted-fees-service.ts:181, hosted-fees-service.ts:185",
+GET,/api/v1/office/finance/client-funds/accounts,True,v1.client_funds.accounts,,client-funds-service.ts:133
+GET,/api/v1/office/finance/client-funds/balances,True,v1.client_funds.balances,,client-funds-service.ts:136
+GET,/api/v1/office/finance/client-funds/distributions,True,v1.client_funds.distributions,,"client-funds-service.ts:142, client-funds-service.ts:145"
+POST,/api/v1/office/finance/client-funds/distributions,True,v1.client_funds.create_distribution,,"client-funds-service.ts:142, client-funds-service.ts:145"
+GET,/api/v1/office/finance/client-funds/distributions/{distribution_id},True,v1.client_funds.distribution,,"client-funds-service.ts:143, client-funds-service.ts:147"
+PUT,/api/v1/office/finance/client-funds/distributions/{distribution_id},True,v1.client_funds.update_distribution,,"client-funds-service.ts:143, client-funds-service.ts:147"
+POST,/api/v1/office/finance/client-funds/distributions/{distribution_id}/approve,True,v1.client_funds.approve_distribution,,
+POST,/api/v1/office/finance/client-funds/distributions/{distribution_id}/record,True,v1.client_funds.record_distribution,,client-funds-service.ts:151
+POST,/api/v1/office/finance/client-funds/distributions/{distribution_id}/return,True,v1.client_funds.return_distribution,,
+POST,/api/v1/office/finance/client-funds/distributions/{distribution_id}/submit,True,v1.client_funds.submit_distribution,,
+GET,/api/v1/office/finance/client-funds/evidence/{document_id}/download,True,v1.client_funds.download_evidence,,client-funds-service.ts:135
+GET,/api/v1/office/finance/client-funds/movements,True,v1.client_funds.movements,,"client-funds-service.ts:137, client-funds-service.ts:139"
+POST,/api/v1/office/finance/client-funds/movements,True,v1.client_funds.create_movement,,"client-funds-service.ts:137, client-funds-service.ts:139"
+POST,/api/v1/office/finance/client-funds/movements/{movement_id}/reverse,True,v1.client_funds.reverse_movement,,client-funds-service.ts:141
+GET,/api/v1/office/finance/client-funds/options/{kind},True,v1.client_funds.options,,client-funds-service.ts:134
+GET,/api/v1/office/finance/client-funds/statements,True,v1.client_funds.statements,,client-funds-service.ts:152
+GET,/api/v1/office/finance/client-funds/statements/{statement_id},True,v1.client_funds.statement,,client-funds-service.ts:153
+POST,/api/v1/office/finance/client-funds/statements/{statement_id}/approve,True,v1.client_funds.approve_statement,,client-funds-service.ts:155
+GET,/api/v1/office/finance/contract-billing/batches,True,v1.finance.contract_billing_batches,,
+POST,/api/v1/office/finance/contract-billing/batches,True,v1.finance.create_contract_billing_batch,,
+GET,/api/v1/office/finance/contract-billing/batches/{batch_id},True,v1.finance.contract_billing_batch,,
+PUT,/api/v1/office/finance/contract-billing/batches/{batch_id},True,v1.finance.update_contract_billing_batch,,
+POST,/api/v1/office/finance/contract-billing/batches/{batch_id}/approve,True,v1.finance.approve_contract_billing_batch,,
+POST,/api/v1/office/finance/contract-billing/batches/{batch_id}/issue,True,v1.finance.issue_contract_billing_batch,,
+POST,/api/v1/office/finance/contract-billing/batches/{batch_id}/return,True,v1.finance.return_contract_billing_batch,,
+POST,/api/v1/office/finance/contract-billing/batches/{batch_id}/submit,True,v1.finance.submit_contract_billing_batch,,
+GET,/api/v1/office/finance/contract-billing/clients,True,v1.finance.contract_client_options,,billing-batches-service.ts:89
+GET,/api/v1/office/finance/contract-billing/contracts,True,v1.finance.billing_contracts,,"billing-batches-service.ts:85, billing-batches-service.ts:91"
+POST,/api/v1/office/finance/contract-billing/contracts,True,v1.finance.create_billing_contract,,"billing-batches-service.ts:85, billing-batches-service.ts:91"
+GET,/api/v1/office/finance/contract-billing/contracts/{contract_id},True,v1.finance.billing_contract,,"billing-batches-service.ts:87, billing-batches-service.ts:93"
+PUT,/api/v1/office/finance/contract-billing/contracts/{contract_id},True,v1.finance.update_billing_contract,,"billing-batches-service.ts:87, billing-batches-service.ts:93"
+POST,/api/v1/office/finance/contract-billing/contracts/{contract_id}/prepare-months,True,v1.finance.prepare_billing_contract_months,,billing-batches-service.ts:95
+GET,/api/v1/office/finance/contract-billing/contracts/{contract_id}/sources,True,v1.finance.contract_billing_sources,,
+GET,/api/v1/office/finance/fee-batches,True,v1.finance.fee_batches,,"fee-batches-service.ts:62, fee-batches-service.ts:94, fee-batches-service.ts:98"
+POST,/api/v1/office/finance/fee-batches,True,v1.finance.create_fee_batch,,"fee-batches-service.ts:62, fee-batches-service.ts:94, fee-batches-service.ts:98"
+GET,/api/v1/office/finance/fee-batches/processes,True,v1.finance.fee_batch_process_options,,fee-batches-service.ts:89
+GET,/api/v1/office/finance/fee-batches/{batch_id},True,v1.finance.fee_batch,,"fee-batches-service.ts:96, fee-batches-service.ts:100"
+PUT,/api/v1/office/finance/fee-batches/{batch_id},True,v1.finance.update_fee_batch,,"fee-batches-service.ts:96, fee-batches-service.ts:100"
+POST,/api/v1/office/finance/fee-batches/{batch_id}/transition,True,v1.finance.transition_fee_batch,,fee-batches-service.ts:102
+DELETE,/api/v1/office/finance/hosted-asaas,True,v1.integrations.disconnect_asaas,"hosted-asaas-service.ts:169, hosted-asaas-service.ts:172",
+GET,/api/v1/office/finance/hosted-asaas,True,v1.integrations.asaas_connection,"hosted-asaas-service.ts:169, hosted-asaas-service.ts:172",
+PUT,/api/v1/office/finance/hosted-asaas,True,,"hosted-asaas-service.ts:169, hosted-asaas-service.ts:172",
+GET,/api/v1/office/finance/hosted-asaas/charges,True,v1.integrations.asaas_charge_history,"hosted-asaas-service.ts:179, hosted-asaas-service.ts:190",
+POST,/api/v1/office/finance/hosted-asaas/charges,True,,"hosted-asaas-service.ts:179, hosted-asaas-service.ts:190",
+POST,/api/v1/office/finance/hosted-asaas/charges/profile,True,v1.integrations.issue_asaas_sandbox_charge,,
+POST,/api/v1/office/finance/hosted-asaas/charges/{charge_id}/refresh,True,v1.integrations.refresh_asaas_charge,hosted-asaas-service.ts:194,
+POST,/api/v1/office/finance/hosted-asaas/handoff,True,v1.integrations.freeze_asaas_for_handoff,hosted-asaas-service.ts:175,
+GET,/api/v1/office/finance/hosted-cash,True,v1.finance.hosted_cash_movements,hosted-cash-service.ts:62,"hosted-cash-service.ts:16, hosted-cash-service.ts:17, hosted-cash-service.ts:18"
+GET,/api/v1/office/finance/hosted-cash/accounts,True,v1.finance.hosted_cash_accounts,hosted-cash-service.ts:67,
+GET,/api/v1/office/finance/hosted-costs/coverage,True,v1.finance.hosted_cost_coverage,hosted-time-costs-service.ts:81,"hosted-time-costs-service.ts:74, hosted-time-costs-service.ts:77, hosted-time-costs-service.ts:84"
+POST,/api/v1/office/finance/hosted-costs/coverage/{timesheet_id}/record,True,v1.finance.record_hosted_cost,,hosted-time-costs-service.ts:84
+GET,/api/v1/office/finance/hosted-costs/members,True,v1.finance.cost_members,hosted-time-costs-service.ts:66,"hosted-time-costs-service.ts:74, hosted-time-costs-service.ts:77, hosted-time-costs-service.ts:84"
+GET,/api/v1/office/finance/hosted-costs/members/{member_id}/periods,True,v1.finance.cost_periods,hosted-time-costs-service.ts:70,hosted-time-costs-service.ts:74
+POST,/api/v1/office/finance/hosted-costs/members/{member_id}/periods,True,v1.finance.create_cost_period,hosted-time-costs-service.ts:70,hosted-time-costs-service.ts:74
+POST,/api/v1/office/finance/hosted-costs/members/{member_id}/periods/{period_id}/end,True,v1.finance.end_cost_period,,hosted-time-costs-service.ts:77
+GET,/api/v1/office/finance/hosted-expenses,True,v1.finance.expense_list,"hosted-expenses-service.ts:83, hosted-expenses-service.ts:97",
+POST,/api/v1/office/finance/hosted-expenses,True,v1.finance.create_expense,"hosted-expenses-service.ts:83, hosted-expenses-service.ts:97",
+GET,/api/v1/office/finance/hosted-expenses/document-options,True,v1.finance.expense_document_options,hosted-expenses-service.ts:94,
+POST,/api/v1/office/finance/hosted-expenses/installments,True,v1.finance.create_expense_installments,hosted-expenses-service.ts:101,
+GET,/api/v1/office/finance/hosted-expenses/installments/by-request/{request_id},True,v1.finance.expense_installment_receipt,,
+GET,/api/v1/office/finance/hosted-expenses/{expense_id},True,v1.finance.expense_detail,"hosted-expenses-service.ts:86, hosted-expenses-service.ts:104",
+PATCH,/api/v1/office/finance/hosted-expenses/{expense_id},True,v1.finance.update_expense,"hosted-expenses-service.ts:86, hosted-expenses-service.ts:104",
+POST,/api/v1/office/finance/hosted-expenses/{expense_id}/cancel,True,v1.finance.cancel_expense,hosted-expenses-service.ts:107,
+POST,/api/v1/office/finance/hosted-expenses/{expense_id}/payments,True,v1.finance.record_expense_payment,hosted-expenses-service.ts:112,
+POST,/api/v1/office/finance/hosted-expenses/{expense_id}/payments/{payment_id}/reverse,True,v1.finance.revert_expense_payment,hosted-expenses-service.ts:117,
+GET,/api/v1/office/finance/hosted-reconciliation/accounts,True,v1.finance.reconciliation_accounts,,hosted-bank-reconciliation-service.ts:45
+GET,/api/v1/office/finance/hosted-reconciliation/imports,True,v1.finance.hosted_statement_imports,hosted-bank-reconciliation-service.ts:59,hosted-bank-reconciliation-service.ts:47
+POST,/api/v1/office/finance/hosted-reconciliation/imports,True,v1.finance.commit_hosted_statement,hosted-bank-reconciliation-service.ts:59,hosted-bank-reconciliation-service.ts:47
+POST,/api/v1/office/finance/hosted-reconciliation/imports/preview,True,v1.finance.preview_hosted_statement,hosted-bank-reconciliation-service.ts:50,
+GET,/api/v1/office/finance/hosted-reconciliation/imports/{import_id},True,v1.finance.hosted_statement_import_receipt,,
+GET,/api/v1/office/finance/hosted-reconciliation/imports/{import_id}/source,True,v1.finance.download_hosted_statement,hosted-bank-reconciliation-service.ts:62,
+GET,/api/v1/office/finance/hosted-reconciliation/lines,True,v1.finance.hosted_statement_lines,,hosted-bank-reconciliation-service.ts:66
+GET,/api/v1/office/finance/hosted-reconciliation/lines/{line_id},True,v1.finance.hosted_statement_line,,hosted-bank-reconciliation-service.ts:68
+GET,/api/v1/office/finance/hosted-reconciliation/lines/{line_id}/history,True,v1.finance.reconciliation_history,,hosted-bank-reconciliation-service.ts:70
+GET,/api/v1/office/finance/hosted-reconciliation/lines/{line_id}/options,True,v1.finance.reconciliation_options,,hosted-bank-reconciliation-service.ts:73
+POST,/api/v1/office/finance/hosted-reconciliation/matches,True,v1.finance.confirm_hosted_reconciliation,,hosted-bank-reconciliation-service.ts:77
+POST,/api/v1/office/finance/hosted-reconciliation/matches/{reconciliation_id}/undo,True,v1.finance.undo_hosted_reconciliation,,hosted-bank-reconciliation-service.ts:79
+GET,/api/v1/office/finance/hosted-reimbursements,True,v1.finance.hosted_reimbursements,,"hosted-reimbursements-service.ts:68, hosted-reimbursements-service.ts:79, hosted-reimbursements-service.ts:91"
+POST,/api/v1/office/finance/hosted-reimbursements,True,v1.finance.create_hosted_reimbursement,,"hosted-reimbursements-service.ts:68, hosted-reimbursements-service.ts:79, hosted-reimbursements-service.ts:91"
+GET,/api/v1/office/finance/hosted-reimbursements/by-request/{request_id},True,v1.finance.hosted_reimbursement_creation_receipt,,
+GET,/api/v1/office/finance/hosted-reimbursements/sources,True,v1.finance.reimbursement_sources,,hosted-reimbursements-service.ts:85
+GET,/api/v1/office/finance/hosted-reimbursements/{reimbursement_id},True,v1.finance.hosted_reimbursement,,"hosted-reimbursements-service.ts:82, hosted-reimbursements-service.ts:94"
+PATCH,/api/v1/office/finance/hosted-reimbursements/{reimbursement_id},True,v1.finance.update_hosted_reimbursement,,"hosted-reimbursements-service.ts:82, hosted-reimbursements-service.ts:94"
+PUT,/api/v1/office/finance/hosted-reimbursements/{reimbursement_id}/proof,True,v1.finance.attach_reimbursement_proof,,hosted-reimbursements-service.ts:97
+GET,/api/v1/office/finance/hosted-reimbursements/{reimbursement_id}/proofs,True,v1.finance.reimbursement_proofs,,hosted-reimbursements-service.ts:88
+POST,/api/v1/office/finance/hosted-reimbursements/{reimbursement_id}/{action},True,v1.finance.transition_hosted_reimbursement,,hosted-reimbursements-service.ts:102
+GET,/api/v1/office/finance/hosted-reports/activity,True,v1.finance.finance_activity,hosted-finance-activity-service.ts:23,
+GET,/api/v1/office/finance/hosted-reports/goals/{month},True,v1.finance.hosted_management_goal,,
+PUT,/api/v1/office/finance/hosted-reports/goals/{month},True,v1.finance.save_hosted_management_goal,,
+GET,/api/v1/office/finance/hosted-reports/management,True,v1.finance.hosted_management,hosted-management-reports-service.ts:38,
+GET,/api/v1/office/finance/hosted-reports/management/unclassified,True,v1.finance.hosted_management_unclassified,hosted-management-reports-service.ts:43,
+GET,/api/v1/office/finance/hosted-reports/payable-aging,True,v1.finance.payable_aging,,
+GET,/api/v1/office/finance/hosted-reports/profitability,True,v1.finance.hosted_profitability,hosted-management-reports-service.ts:48,
+GET,/api/v1/office/finance/hosted-reports/receivable-aging,True,v1.finance.receivable_aging,,
+GET,/api/v1/office/finance/payment-receipts/{nature}/{payment_id},True,v1.finance.payment_receipt,hosted-fees-service.ts:205,
+GET,/api/v1/office/finance/payment-receipts/{nature}/{payment_id}/document-options,True,v1.finance.payment_receipt_document_options,hosted-fees-service.ts:215,
+GET,/api/v1/office/finance/payment-receipts/{nature}/{payment_id}/documents,True,v1.finance.payment_receipt_documents,hosted-fees-service.ts:210,
+PUT,/api/v1/office/finance/payment-receipts/{nature}/{payment_id}/documents/{document_id},True,v1.finance.attach_payment_receipt_document,hosted-fees-service.ts:218,
+GET,/api/v1/office/finance/payment-receipts/{nature}/{payment_id}/pdf,True,v1.finance.download_hosted_payment_receipt,hosted-fees-service.ts:222,finance-payment-receipts-service.ts:40
+GET,/api/v1/office/hosted-address,True,v1.settings.office_address,"hosted-address-service.ts:26, hosted-address-service.ts:47",
+PUT,/api/v1/office/hosted-address,True,v1.settings.update_office_address,"hosted-address-service.ts:26, hosted-address-service.ts:47",
+GET,/api/v1/office/hosted-address/{slug},True,,hosted-address-service.ts:36,
+GET,/api/v1/office/hosted-deliveries,True,v1.portability.list_hosted_deliveries,"hosted-delivery-service.ts:70, hosted-delivery-service.ts:77",
+POST,/api/v1/office/hosted-deliveries,True,v1.portability.request_hosted_delivery,"hosted-delivery-service.ts:70, hosted-delivery-service.ts:77",
+POST,/api/v1/office/hosted-deliveries/download,True,,,
+DELETE,/api/v1/office/hosted-deliveries/{request_id},True,v1.portability.cancel_hosted_delivery,hosted-delivery-service.ts:90,
+POST,/api/v1/office/hosted-deliveries/{request_id}/artifact,True,,,
+POST,/api/v1/office/hosted-deliveries/{request_id}/authorize-artifact,True,v1.portability.authorize_hosted_delivery_artifact,,
+POST,/api/v1/office/hosted-deliveries/{request_id}/ticket,True,,hosted-delivery-service.ts:100,
+GET,/api/v1/office/hosted-handoffs,True,v1.handoffs.hosted_list,,
+POST,/api/v1/office/hosted-handoffs,True,v1.handoffs.hosted_send,,
+GET,/api/v1/office/hosted-handoffs/options,True,v1.handoffs.hosted_options,,
+GET,/api/v1/office/hosted-handoffs/{handoff_id},True,v1.handoffs.hosted_detail,,
+POST,/api/v1/office/hosted-handoffs/{handoff_id}/decisions,True,v1.handoffs.hosted_decide,,
+GET,/api/v1/office/hosted-invitations,True,v1.team.hosted_roster,"hosted-invitations-service.ts:72, hosted-invitations-service.ts:84",
+POST,/api/v1/office/hosted-invitations,True,,"hosted-invitations-service.ts:72, hosted-invitations-service.ts:84",
+POST,/api/v1/office/hosted-invitations/accept,False,,hosted-invitations-service.ts:140,
+POST,/api/v1/office/hosted-invitations/delivery,True,v1.team.issue_hosted_invitation_delivery,,
+GET,/api/v1/office/hosted-invitations/history,True,v1.team.hosted_invitation_history,hosted-invitation-history.ts:23,
+POST,/api/v1/office/hosted-invitations/manual-link/issue,True,,,
+POST,/api/v1/office/hosted-invitations/manual-link/preview,True,,,
+DELETE,/api/v1/office/hosted-invitations/members/{member_id},True,v1.team.revoke_hosted_member,hosted-invitations-service.ts:114,
+PATCH,/api/v1/office/hosted-invitations/members/{member_id}/role,True,v1.team.update_hosted_member_role,hosted-invitations-service.ts:123,
+POST,/api/v1/office/hosted-invitations/prepare-account,False,,hosted-invitations-service.ts:57,
+GET,/api/v1/office/hosted-invitations/{member_id}/email,True,v1.team.hosted_invitation_delivery_status,hosted-invitations-service.ts:39,
+POST,/api/v1/office/hosted-invitations/{member_id}/email,True,,hosted-invitations-service.ts:39,
+POST,/api/v1/office/hosted-invitations/{member_id}/email/review,True,v1.team.review_existing_invitation_delivery,,
+POST,/api/v1/office/hosted-invitations/{member_id}/email/transfer/preview,True,,,
+POST,/api/v1/office/hosted-invitations/{member_id}/email/transfer/send,True,,,
+GET,/api/v1/office/hosted-legal-matters,True,v1.legal_matters.hosted_catalog,,hosted-client-matters-service.ts:103
+GET,/api/v1/office/hosted-legal-matters/{matter_id},True,v1.legal_matters.hosted_matter_by_id,,hosted-client-matters-service.ts:117
+GET,/api/v1/office/hosted-mcp-connections,False,v1.integrations.personal_mcp_connections,"hosted-mcp-connections-service.ts:43, hosted-mcp-connections-service.ts:52",
+POST,/api/v1/office/hosted-mcp-connections,False,,"hosted-mcp-connections-service.ts:43, hosted-mcp-connections-service.ts:52",
+DELETE,/api/v1/office/hosted-mcp-connections/{connection_id},False,v1.integrations.revoke_personal_mcp_connection,hosted-mcp-connections-service.ts:66,
+GET,/api/v1/office/hosted-workspaces,True,,,hosted-workspaces-service.ts:11
+GET,/api/v1/office/internal-approvals/hosted,True,v1.internal_approvals.hosted_deadline_approvals,,"hosted-deadline-approvals-service.ts:61, hosted-deadline-approvals-service.ts:83, hosted-deadline-approvals-service.ts:108"
+POST,/api/v1/office/internal-approvals/hosted,True,v1.internal_approvals.request_hosted_deadline_approval,,"hosted-deadline-approvals-service.ts:61, hosted-deadline-approvals-service.ts:83, hosted-deadline-approvals-service.ts:108"
+GET,/api/v1/office/internal-approvals/hosted/approvers,True,v1.internal_approvals.hosted_deadline_approvers,,hosted-deadline-approvals-service.ts:98
+GET,/api/v1/office/internal-approvals/hosted/{identifier},True,v1.internal_approvals.hosted_deadline_approval,,hosted-deadline-approvals-service.ts:93
+POST,/api/v1/office/internal-approvals/hosted/{identifier}/decision,True,v1.internal_approvals.decide_hosted_deadline_approval,,
+POST,/api/v1/office/internal-approvals/hosted/{identifier}/withdraw,True,v1.internal_approvals.withdraw_hosted_deadline_approval,,
+GET,/api/v1/office/knowledge/articles,True,v1.knowledge.hosted_articles,,
+POST,/api/v1/office/knowledge/articles,True,v1.knowledge.create_hosted_article,,
+GET,/api/v1/office/knowledge/articles/{article_id},True,v1.knowledge.hosted_article,,
+PUT,/api/v1/office/knowledge/articles/{article_id},True,v1.knowledge.edit_hosted_article,,
+POST,/api/v1/office/knowledge/articles/{article_id}/review,True,v1.knowledge.review_hosted_article,,
+GET,/api/v1/office/knowledge/articles/{article_id}/versions,True,v1.knowledge.hosted_article_versions,,
+GET,/api/v1/office/knowledge/procedure-applications,True,v1.knowledge.hosted_procedure_applications,,
+GET,/api/v1/office/knowledge/procedure-applications/{run_id},True,v1.knowledge.hosted_procedure_application,,
+POST,/api/v1/office/knowledge/procedure-applications/{run_id}/steps/{step_id},True,v1.knowledge.advance_hosted_procedure,,
+GET,/api/v1/office/knowledge/procedure-guides,True,v1.knowledge.hosted_procedure_guides,,
+GET,/api/v1/office/knowledge/procedure-operations,True,v1.knowledge.procedure_operations,,
+GET,/api/v1/office/knowledge/procedure-operations/published,True,v1.knowledge.procedure_operation_published,,
+GET,/api/v1/office/knowledge/procedures,True,v1.knowledge.hosted_procedures,,
+POST,/api/v1/office/knowledge/procedures,True,v1.knowledge.create_hosted_procedure,,
+GET,/api/v1/office/knowledge/procedures/{procedure_id},True,v1.knowledge.hosted_procedure,,
+PUT,/api/v1/office/knowledge/procedures/{procedure_id},True,v1.knowledge.edit_hosted_procedure,,
+POST,/api/v1/office/knowledge/procedures/{procedure_id}/apply,True,v1.knowledge.apply_hosted_procedure,,
+POST,/api/v1/office/knowledge/procedures/{procedure_id}/review,True,v1.knowledge.review_hosted_procedure,,
+GET,/api/v1/office/mcp/approvals,True,,,"mcp-approvals-service.ts:58, mcp-approvals-service.ts:76"
+POST,/api/v1/office/mcp/approvals/batch/decision,True,,,mcp-approvals-service.ts:89
+POST,/api/v1/office/mcp/approvals/batch/review,True,,,mcp-approvals-service.ts:83
+POST,/api/v1/office/mcp/approvals/batch/verification,True,,,
+GET,/api/v1/office/mcp/approvals/{approval_id},True,,,mcp-approvals-service.ts:77
+POST,/api/v1/office/mcp/approvals/{approval_id}/attestation-review,True,,,
+POST,/api/v1/office/mcp/approvals/{approval_id}/decision,True,,,mcp-approvals-service.ts:78
+POST,/api/v1/office/mcp/approvals/{approval_id}/identity-review,True,,,
+POST,/api/v1/office/mcp/approvals/{approval_id}/verification,True,,,
+POST,/api/v1/office/mcp/private-setup,False,,,
+POST,/api/v1/office/mcp/private-setup/providers/{action},False,,,
+GET,/api/v1/office/notes,True,v1.notes.hosted_notes,"notes-service.ts:79, notes-service.ts:94, notes-service.ts:151",
+POST,/api/v1/office/notes,True,v1.notes.create_hosted_note,"notes-service.ts:79, notes-service.ts:94, notes-service.ts:151",
+DELETE,/api/v1/office/notes/{note_id},True,v1.notes.trash_hosted_note,"notes-service.ts:136, notes-service.ts:169, notes-service.ts:189",notes-service.ts:113
+GET,/api/v1/office/notes/{note_id},True,v1.notes.hosted_note,"notes-service.ts:136, notes-service.ts:169, notes-service.ts:189",notes-service.ts:113
+PUT,/api/v1/office/notes/{note_id},True,v1.notes.update_hosted_note,"notes-service.ts:136, notes-service.ts:169, notes-service.ts:189",notes-service.ts:113
+GET,/api/v1/office/notifications,True,v1.notifications.list_mine,,"hosted-notifications-service.ts:34, hosted-notifications-service.ts:47"
+PATCH,/api/v1/office/notifications/read-all,True,v1.notifications.mark_all_read,,
+PATCH,/api/v1/office/notifications/{identifier}/read,True,v1.notifications.mark_read,,
+GET,/api/v1/office/operations/audit/export,True,,,
+POST,/api/v1/office/operations/audit/hosted-exports,True,v1.workspace.export_hosted_audit,,
+GET,/api/v1/office/operations/daily-queue,True,v1.workspace.daily_queue,,operations-service.ts:213
+GET,/api/v1/office/operations/legal-workload,True,v1.workspace.legal_workload,operations-service.ts:228,
+GET,/api/v1/office/owner-activation,False,,,
+POST,/api/v1/office/owner-activation,False,,,
+POST,/api/v1/office/portal/fund-statement-publications/{publication_id}/revoke,True,v1.portal.revoke_fund_statement,,
+GET,/api/v1/office/portal/fund-statements/{statement_id}/publication,True,v1.portal.fund_statement_publication,,
+POST,/api/v1/office/portal/fund-statements/{statement_id}/publication-preview,True,v1.portal.preview_fund_statement_publication,,
+POST,/api/v1/office/portal/fund-statements/{statement_id}/publish,True,v1.portal.publish_fund_statement,,
+GET,/api/v1/office/process-setup/hosted-taxonomy-curation,True,v1.taxonomy.hosted_curation_catalogue,,
+GET,/api/v1/office/process-setup/hosted-taxonomy-curation/approvers,True,v1.taxonomy.hosted_curation_approvers,,
+GET,/api/v1/office/process-setup/hosted-taxonomy-curation/changes/by-approval/{approval_id},True,v1.taxonomy.hosted_classification_change_receipt,,
+GET,/api/v1/office/process-setup/hosted-taxonomy-curation/requests,True,v1.taxonomy.hosted_curation_requests,,
+GET,/api/v1/office/process-setup/hosted-taxonomy-curation/requests/{request_id},True,v1.taxonomy.hosted_curation_request,,
+POST,/api/v1/office/process-setup/hosted-taxonomy-curation/requests/{request_id}/decision,True,v1.taxonomy.decide_hosted_curation,,
+POST,/api/v1/office/process-setup/hosted-taxonomy-curation/requests/{request_id}/withdraw,True,v1.taxonomy.withdraw_hosted_curation,,
+POST,/api/v1/office/process-setup/hosted-taxonomy-curation/{kind},True,v1.taxonomy.create_hosted_classification,,
+GET,/api/v1/office/process-setup/hosted-taxonomy-curation/{kind}/{item_id},True,v1.taxonomy.hosted_curation_item,,
+PUT,/api/v1/office/process-setup/hosted-taxonomy-curation/{kind}/{item_id},True,v1.taxonomy.update_hosted_classification,,
+POST,/api/v1/office/process-setup/hosted-taxonomy-curation/{kind}/{item_id}/archive,True,v1.taxonomy.archive_hosted_classification,,
+POST,/api/v1/office/process-setup/hosted-taxonomy-curation/{kind}/{item_id}/requests,True,v1.taxonomy.request_hosted_curation,,
+GET,/api/v1/office/processes,True,v1.processes.list,,"administrative-service.ts:23, hosted-client-portal-service.ts:78, processes-service.ts:781, processes-service.ts:857, processes-service.ts:1152"
+POST,/api/v1/office/processes,True,v1.processes.create,,"administrative-service.ts:23, hosted-client-portal-service.ts:78, processes-service.ts:781, processes-service.ts:857, processes-service.ts:1152"
+GET,/api/v1/office/processes/administrative-templates,True,v1.processes.administrative_templates,,administrative-service.ts:58
+GET,/api/v1/office/processes/cost-centers,True,v1.processes.cost_centers,,"processes-service.ts:883, processes-service.ts:892"
+POST,/api/v1/office/processes/cost-centers,True,v1.processes.create_cost_center,,"processes-service.ts:883, processes-service.ts:892"
+GET,/api/v1/office/processes/count,True,v1.processes.count,process-count-service.ts:5,
+POST,/api/v1/office/processes/distribution/apply,True,,,
+POST,/api/v1/office/processes/distribution/preview,True,,,
+POST,/api/v1/office/processes/validate-cnj,True,,processes-service.ts:1229,
+DELETE,/api/v1/office/processes/{process_id},True,v1.processes.delete,"processes-service.ts:868, processes-service.ts:1169, processes-service.ts:1182","processes-service.ts:811, processes-service.ts:817, processes-service.ts:883, processes-service.ts:892, processes-service.ts:903, processes-service.ts:1217"
+GET,/api/v1/office/processes/{process_id},True,v1.processes.get,"processes-service.ts:868, processes-service.ts:1169, processes-service.ts:1182","processes-service.ts:811, processes-service.ts:817, processes-service.ts:883, processes-service.ts:892, processes-service.ts:903, processes-service.ts:1217"
+PUT,/api/v1/office/processes/{process_id},True,v1.processes.update,"processes-service.ts:868, processes-service.ts:1169, processes-service.ts:1182","processes-service.ts:811, processes-service.ts:817, processes-service.ts:883, processes-service.ts:892, processes-service.ts:903, processes-service.ts:1217"
+POST,/api/v1/office/processes/{process_id}/administrative-document-checks,True,v1.processes.record_administrative_document_check,,administrative-service.ts:72
+GET,/api/v1/office/processes/{process_id}/administrative-events,True,v1.processes.administrative_events,,"administrative-service.ts:83, administrative-service.ts:96"
+POST,/api/v1/office/processes/{process_id}/administrative-events,True,v1.processes.record_administrative_event,,"administrative-service.ts:83, administrative-service.ts:96"
+GET,/api/v1/office/processes/{process_id}/administrative-events/{event_id},True,v1.processes.administrative_event,,administrative-service.ts:91
+GET,/api/v1/office/processes/{process_id}/administrative-milestone-suggestions,True,v1.processes.administrative_milestone_suggestions,,administrative-service.ts:138
+GET,/api/v1/office/processes/{process_id}/administrative-milestones,True,v1.processes.administrative_milestones,,"administrative-service.ts:129, administrative-service.ts:141"
+POST,/api/v1/office/processes/{process_id}/administrative-milestones,True,v1.processes.create_administrative_milestone,,"administrative-service.ts:129, administrative-service.ts:141"
+GET,/api/v1/office/processes/{process_id}/administrative-milestones/{milestone_id},True,v1.processes.administrative_milestone,,administrative-service.ts:145
+PUT,/api/v1/office/processes/{process_id}/administrative-milestones/{milestone_id},True,v1.processes.update_administrative_milestone,,administrative-service.ts:145
+GET,/api/v1/office/processes/{process_id}/administrative-profile,True,v1.processes.administrative_profile,,"administrative-service.ts:60, administrative-service.ts:76"
+PUT,/api/v1/office/processes/{process_id}/administrative-profile,True,v1.processes.save_administrative_profile,,"administrative-service.ts:60, administrative-service.ts:76"
+GET,/api/v1/office/processes/{process_id}/cost-center,True,v1.processes.cost_center,,processes-service.ts:903
+PUT,/api/v1/office/processes/{process_id}/cost-center,True,v1.processes.assign_cost_center,,processes-service.ts:903
+GET,/api/v1/office/processes/{process_id}/datajud/movements,True,v1.controladoria.datajud_movements,,
+GET,/api/v1/office/processes/{process_id}/datajud/receipts/{request_id},True,v1.controladoria.datajud_sync_receipt,,
+GET,/api/v1/office/processes/{process_id}/datajud/stages/{stage_id}/schedule,True,v1.controladoria.read_datajud_stage_schedule,,
+PUT,/api/v1/office/processes/{process_id}/datajud/stages/{stage_id}/schedule,True,v1.controladoria.configure_datajud_stage_schedule,,
+POST,/api/v1/office/processes/{process_id}/datajud/sync,True,v1.controladoria.sync_datajud_movements,,
+POST,/api/v1/office/processes/{process_id}/hosted-ai-summary,True,v1.processes.generate_hosted_ai_summary,processes-service.ts:966,
+GET,/api/v1/office/processes/{process_id}/hosted-journey,True,v1.processes.hosted_journey,intake-bundle-service.ts:57,
+GET,/api/v1/office/processes/{process_id}/hosted-journey/identifiers,True,v1.processes.journey_identifiers,,
+POST,/api/v1/office/processes/{process_id}/hosted-journey/identifiers,True,v1.processes.add_journey_identifier,,
+GET,/api/v1/office/processes/{process_id}/hosted-journey/relations,True,v1.processes.journey_relations,,
+POST,/api/v1/office/processes/{process_id}/hosted-journey/relations,True,v1.processes.create_journey_relation,,
+PUT,/api/v1/office/processes/{process_id}/hosted-journey/relations/{relation_id},True,v1.processes.edit_journey_relation,,
+POST,/api/v1/office/processes/{process_id}/hosted-journey/stages,True,v1.processes.create_journey_stage,,
+PUT,/api/v1/office/processes/{process_id}/hosted-journey/stages/{stage_id},True,v1.processes.edit_journey_stage,,
+PUT,/api/v1/office/processes/{process_id}/judicial-secrecy,True,v1.processes.update_hosted_judicial_secrecy,processes-service.ts:983,
+GET,/api/v1/office/processes/{process_id}/reconciliation,True,v1.processes.preview_reconciliation,,"processes-service.ts:811, processes-service.ts:817"
+POST,/api/v1/office/processes/{process_id}/reconciliation,True,v1.processes.reconcile_import,,"processes-service.ts:811, processes-service.ts:817"
+GET,/api/v1/office/processes/{process_id}/responsibility,True,v1.processes.responsibility,"processes-service.ts:915, processes-service.ts:921, processes-service.ts:943",
+PUT,/api/v1/office/processes/{process_id}/responsibility,True,v1.processes.assign,"processes-service.ts:915, processes-service.ts:921, processes-service.ts:943",
+POST,/api/v1/office/processes/{process_id}/restore,True,v1.processes.restore,processes-service.ts:1193,
+PUT,/api/v1/office/processes/{process_id}/suspension,True,,,
+GET,/api/v1/office/processes/{process_id}/work-links,True,,,
+POST,/api/v1/office/processes/{process_id}/work-links,True,,,
+GET,/api/v1/office/publications/inbox,True,v1.controladoria.list_publications,,"publication-inbox-service.ts:111, publication-inbox-service.ts:409, publication-inbox-service.ts:435"
+POST,/api/v1/office/publications/inbox,True,v1.controladoria.register_publication,,"publication-inbox-service.ts:111, publication-inbox-service.ts:409, publication-inbox-service.ts:435"
+GET,/api/v1/office/publications/inbox/coverage,True,v1.controladoria.publication_coverage,,publication-inbox-service.ts:359
+GET,/api/v1/office/publications/inbox/datajud-movements,True,v1.controladoria.intake_datajud_movements,,publication-inbox-service.ts:322
+GET,/api/v1/office/publications/inbox/import-history,True,v1.controladoria.publication_import_history,,publication-inbox-service.ts:382
+POST,/api/v1/office/publications/inbox/process-imports,True,v1.controladoria.import_processes,,publication-inbox-service.ts:371
+POST,/api/v1/office/publications/inbox/process-imports/preview,True,v1.controladoria.preview_process_import,,publication-inbox-service.ts:364
+GET,/api/v1/office/publications/inbox/process-imports/{import_id},True,v1.controladoria.get_process_import,,publication-inbox-service.ts:376
+GET,/api/v1/office/publications/inbox/source-checks,True,v1.controladoria.publication_source_checks,,publication-inbox-service.ts:387
+GET,/api/v1/office/publications/inbox/sources,True,v1.controladoria.publication_sources,,publication-inbox-service.ts:395
+GET,/api/v1/office/publications/inbox/sources/djen,True,v1.controladoria.djen_sources,,"publication-inbox-service.ts:339, publication-inbox-service.ts:346"
+POST,/api/v1/office/publications/inbox/sources/djen,True,v1.controladoria.create_djen_source,,"publication-inbox-service.ts:339, publication-inbox-service.ts:346"
+GET,/api/v1/office/publications/inbox/sources/djen/by-request/{request_id},True,v1.controladoria.get_djen_source_by_request,,
+PATCH,/api/v1/office/publications/inbox/sources/djen/{source_id},True,v1.controladoria.update_djen_source,,publication-inbox-service.ts:351
+GET,/api/v1/office/publications/inbox/sources/djen/{source_id}/history,True,v1.controladoria.djen_source_history,,publication-inbox-service.ts:332
+POST,/api/v1/office/publications/inbox/sources/djen/{source_id}/resume,True,v1.controladoria.resume_djen_collection,,
+GET,/api/v1/office/publications/inbox/triage-queue,True,v1.controladoria.intake_review_queue,,
+GET,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id},True,v1.controladoria.intake_source_context,,publication-inbox-service.ts:315
+POST,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id},True,v1.controladoria.register_intake_action,,publication-inbox-service.ts:315
+GET,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/bundle,True,v1.controladoria.intake_bundles,,
+POST,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/bundle/confirm,True,v1.controladoria.confirm_intake_bundle,,
+GET,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/bundle/options,True,v1.controladoria.intake_bundle_options,,
+POST,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/bundle/preview,True,v1.controladoria.preview_intake_bundle,,
+GET,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/classification,True,v1.controladoria.intake_classification,,
+POST,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/classification,True,v1.controladoria.review_intake_classification,,
+GET,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/correlations,True,v1.controladoria.intake_correlations,,
+POST,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/correlations,True,v1.controladoria.review_intake_correlation,,
+GET,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/effects,True,v1.controladoria.intake_effects,,
+POST,/api/v1/office/publications/inbox/triage/{source_kind}/{source_id}/effects,True,v1.controladoria.review_intake_effect,,
+GET,/api/v1/office/publications/inbox/{publication_id},True,v1.controladoria.get_publication,,publication-inbox-service.ts:425
+GET,/api/v1/office/publications/inbox/{publication_id}/assignees,True,v1.controladoria.publication_assignees,,publication-inbox-service.ts:450
+PUT,/api/v1/office/publications/inbox/{publication_id}/assignment,True,v1.controladoria.assign_publication,,publication-inbox-service.ts:462
+POST,/api/v1/office/publications/inbox/{publication_id}/resolve,True,v1.controladoria.resolve_publication,,publication-inbox-service.ts:477
+POST,/api/v1/office/publications/inbox/{publication_id}/task,True,v1.controladoria.publication_task,,publication-inbox-service.ts:443
+GET,/api/v1/office/reports/hosted-processes,True,v1.reports.list_hosted_process_reports,reports-service.ts:183,
+POST,/api/v1/office/reports/hosted-processes,True,v1.reports.request_hosted_process_report,reports-service.ts:183,
+GET,/api/v1/office/reports/hosted-processes/by-approval/{approval_id},True,v1.reports.get_hosted_process_report_by_approval,,
+POST,/api/v1/office/reports/hosted-processes/portfolio,True,,,
+POST,/api/v1/office/reports/hosted-processes/portfolio/preview,True,,,
+GET,/api/v1/office/reports/hosted-processes/preview,True,v1.reports.preview_hosted_process_report,,
+GET,/api/v1/office/reports/hosted-processes/{report_id},True,v1.reports.get_hosted_process_report,,
+GET,/api/v1/office/reports/hosted-processes/{report_id}/download,True,v1.reports.download_hosted_process_report,reports-service.ts:217,
+GET,/api/v1/office/tags,True,v1.tags.list,tags-service.ts:128,"hosted-tags-service.ts:43, hosted-tags-service.ts:82, hosted-tags-service.ts:97, tags-service.ts:114"
+POST,/api/v1/office/tags,True,v1.tags.create,tags-service.ts:128,"hosted-tags-service.ts:43, hosted-tags-service.ts:82, hosted-tags-service.ts:97, tags-service.ts:114"
+POST,/api/v1/office/tags/entities/{entity_type}/lookup,True,v1.tags.lookup_entity_tags,tags-service.ts:183,
+GET,/api/v1/office/tags/entities/{entity_type}/{entity_id},True,v1.tags.entity_tags,"tags-service.ts:156, tags-service.ts:168",hosted-tags-service.ts:108
+PUT,/api/v1/office/tags/entities/{entity_type}/{entity_id},True,v1.tags.replace_entity_tags,"tags-service.ts:156, tags-service.ts:168",hosted-tags-service.ts:108
+DELETE,/api/v1/office/tags/{tag_id},True,v1.tags.delete,"tags-service.ts:121, tags-service.ts:136, tags-service.ts:143","hosted-tags-service.ts:94, hosted-tags-service.ts:141"
+GET,/api/v1/office/tags/{tag_id},True,v1.tags.get,"tags-service.ts:121, tags-service.ts:136, tags-service.ts:143","hosted-tags-service.ts:94, hosted-tags-service.ts:141"
+PUT,/api/v1/office/tags/{tag_id},True,v1.tags.update,"tags-service.ts:121, tags-service.ts:136, tags-service.ts:143","hosted-tags-service.ts:94, hosted-tags-service.ts:141"
+GET,/api/v1/office/tasks,True,v1.tasks.list,tasks-service.ts:912,tasks-service.ts:906
+POST,/api/v1/office/tasks,True,v1.tasks.create,tasks-service.ts:912,tasks-service.ts:906
+GET,/api/v1/office/tasks/creation-receipt,True,v1.tasks.creation_receipt,,
+GET,/api/v1/office/tasks/custom-boards,True,v1.tasks.board_layout,tasks-service.ts:863,
+PUT,/api/v1/office/tasks/custom-boards/boards,True,v1.tasks.save_board,,
+POST,/api/v1/office/tasks/custom-boards/cards/{task_id}/move,True,v1.tasks.move_board_card,tasks-service.ts:881,
+PUT,/api/v1/office/tasks/custom-boards/columns,True,v1.tasks.save_board_column,,
+PUT,/api/v1/office/tasks/custom-boards/folders,True,v1.tasks.save_board_folder,,
+PUT,/api/v1/office/tasks/custom-boards/origins/{origin_kind}/{origin_id}/placement,True,v1.tasks.place_legal_origin,tasks-service.ts:872,
+GET,/api/v1/office/tasks/custom-boards/{board_id}/cards,True,v1.tasks.board_cards,tasks-service.ts:869,
+PUT,/api/v1/office/tasks/custom-boards/{board_id}/order,True,v1.tasks.order_board_columns,tasks-service.ts:878,
+POST,/api/v1/office/tasks/delegation/apply,True,v1.tasks.apply_delegation,,delegation-service.ts:175
+GET,/api/v1/office/tasks/delegation/candidate-roles,True,v1.tasks.delegation_candidate_roles,,delegation-service.ts:162
+GET,/api/v1/office/tasks/delegation/candidates,True,v1.tasks.delegation_candidates,,delegation-service.ts:156
+PUT,/api/v1/office/tasks/delegation/capacity/{member_id},True,v1.tasks.set_weekly_capacity,,
+POST,/api/v1/office/tasks/delegation/preview,True,v1.tasks.preview_delegation,,delegation-service.ts:167
+GET,/api/v1/office/tasks/delegation/workload,True,v1.tasks.delegation_workload,,delegation-service.ts:145
+GET,/api/v1/office/tasks/hosted-assignees,True,v1.tasks.hosted_assignees,,tasks-service.ts:925
+GET,/api/v1/office/tasks/hosted-recurrences,True,v1.tasks.hosted_recurrences,"tasks-service.ts:773, tasks-service.ts:779",
+POST,/api/v1/office/tasks/hosted-recurrences,True,v1.tasks.create_hosted_recurrence,"tasks-service.ts:773, tasks-service.ts:779",
+PUT,/api/v1/office/tasks/hosted-recurrences/{recurrence_id},True,v1.tasks.update_hosted_recurrence,tasks-service.ts:786,
+POST,/api/v1/office/tasks/imports,True,v1.tasks.confirm_import,,
+GET,/api/v1/office/tasks/imports/plans,True,v1.tasks.import_plans,,
+POST,/api/v1/office/tasks/imports/plans/approve,True,v1.tasks.approve_import_plan,,
+POST,/api/v1/office/tasks/imports/plans/resume,True,v1.tasks.resume_import_plan,,
+POST,/api/v1/office/tasks/imports/plans/stage,True,v1.tasks.stage_import_plan,,
+POST,/api/v1/office/tasks/imports/preview,True,v1.tasks.preview_import,,
+GET,/api/v1/office/tasks/kanban,True,v1.tasks.kanban,tasks-service.ts:896,
+GET,/api/v1/office/tasks/kanban/processes/{process_id}/checklist/{item_id},True,v1.tasks.kanban_process_checklist_origin,tasks-service.ts:887,
+GET,/api/v1/office/tasks/matters/{matter_id}/creation-context,True,,tasks-service.ts:1005,
+GET,/api/v1/office/tasks/templates,True,v1.tasks.templates,"tasks-service.ts:793, tasks-service.ts:798, tasks-service.ts:1079, tasks-service.ts:1081",
+POST,/api/v1/office/tasks/templates,True,v1.tasks.create_template,"tasks-service.ts:793, tasks-service.ts:798, tasks-service.ts:1079, tasks-service.ts:1081",
+DELETE,/api/v1/office/tasks/templates/{template_id},True,v1.tasks.delete_template,"tasks-service.ts:803, tasks-service.ts:808, tasks-service.ts:1083, tasks-service.ts:1085",
+PUT,/api/v1/office/tasks/templates/{template_id},True,v1.tasks.update_template,"tasks-service.ts:803, tasks-service.ts:808, tasks-service.ts:1083, tasks-service.ts:1085",
+POST,/api/v1/office/tasks/templates/{template_id}/apply,True,v1.tasks.apply_template,tasks-service.ts:813,
+GET,/api/v1/office/tasks/time/active,True,v1.tasks.active_hosted_timer,tasks-service.ts:704,
+POST,/api/v1/office/tasks/time/{timer_id}/stop,True,v1.tasks.stop_hosted_timer,tasks-service.ts:719,
+GET,/api/v1/office/tasks/{task_id},True,v1.tasks.get,tasks-service.ts:957,tasks-service.ts:918
+PUT,/api/v1/office/tasks/{task_id},True,v1.tasks.update,tasks-service.ts:957,tasks-service.ts:918
+POST,/api/v1/office/tasks/{task_id}/archive,True,v1.tasks.archive,tasks-service.ts:1062,
+POST,/api/v1/office/tasks/{task_id}/cancel,True,v1.tasks.cancel_hosted_task,tasks-service.ts:992,
+GET,/api/v1/office/tasks/{task_id}/comments,True,v1.tasks.hosted_comments,"tasks-service.ts:937, tasks-service.ts:948",
+POST,/api/v1/office/tasks/{task_id}/comments,True,v1.tasks.comment,"tasks-service.ts:937, tasks-service.ts:948",
+POST,/api/v1/office/tasks/{task_id}/complete,True,v1.tasks.complete,tasks-service.ts:1019,
+GET,/api/v1/office/tasks/{task_id}/execution,True,v1.tasks.execution,tasks-service.ts:930,
+GET,/api/v1/office/tasks/{task_id}/files,True,v1.tasks.hosted_task_files,tasks-service.ts:1030,
+POST,/api/v1/office/tasks/{task_id}/files,True,v1.tasks.attach_hosted_task_files,tasks-service.ts:1030,
+PUT,/api/v1/office/tasks/{task_id}/matter,True,v1.tasks.bind_manual_matter,tasks-service.ts:914,
+PUT,/api/v1/office/tasks/{task_id}/publication-matter,True,v1.tasks.link_publication_matter,tasks-service.ts:916,
+POST,/api/v1/office/tasks/{task_id}/reopen,True,v1.tasks.reopen_hosted_task,tasks-service.ts:998,
+POST,/api/v1/office/tasks/{task_id}/review,True,v1.tasks.review,tasks-service.ts:1052,
+POST,/api/v1/office/tasks/{task_id}/start,True,v1.tasks.start_hosted_task,tasks-service.ts:986,
+GET,/api/v1/office/tasks/{task_id}/subtasks/hosted,True,v1.tasks.hosted_subtasks,,tasks-service.ts:621
+POST,/api/v1/office/tasks/{task_id}/subtasks/hosted,True,v1.tasks.create_hosted_subtask,,tasks-service.ts:621
+DELETE,/api/v1/office/tasks/{task_id}/subtasks/hosted/{subtask_id},True,v1.tasks.delete_hosted_subtask,,
+PATCH,/api/v1/office/tasks/{task_id}/subtasks/hosted/{subtask_id},True,v1.tasks.update_hosted_subtask,,
+GET,/api/v1/office/tasks/{task_id}/time,True,v1.tasks.hosted_task_time,tasks-service.ts:708,
+POST,/api/v1/office/tasks/{task_id}/time/start,True,v1.tasks.start_hosted_timer,tasks-service.ts:712,
+GET,/api/v1/office/team/access,True,v1.members.access,team-service.ts:161,
+GET,/api/v1/office/timeline/hosted,True,v1.timeline.hosted_events,,"timeline-service.ts:252, timeline-service.ts:291, timeline-service.ts:337"
+POST,/api/v1/office/timeline/hosted,True,v1.timeline.create_hosted_event,,"timeline-service.ts:252, timeline-service.ts:291, timeline-service.ts:337"
+POST,/api/v1/office/timeline/hosted/historical-events,True,v1.timeline.insert_historical_event,,
+GET,/api/v1/office/timeline/hosted/legacy/archive,True,v1.timeline.read_legacy_archive,,
+POST,/api/v1/office/timeline/hosted/legacy/archive,True,v1.timeline.import_legacy_archive,,
+GET,/api/v1/office/timeline/hosted/legacy/fields,True,v1.timeline.list_import_fields,,
+POST,/api/v1/office/timeline/hosted/legacy/fields,True,v1.timeline.edit_import_field,,
+GET,/api/v1/office/timeline/hosted/legacy/library,True,,,
+GET,/api/v1/office/timeline/hosted/legacy/overview,True,v1.timeline.import_overview,,
+GET,/api/v1/office/timeline/hosted/legacy/preview,True,v1.timeline.preview_legacy_undo,,
+POST,/api/v1/office/timeline/hosted/legacy/reverse,True,v1.timeline.undo_legacy_import,,
+POST,/api/v1/office/timeline/hosted/migrations,True,v1.timeline.authorize_historical_migration,,
+PUT,/api/v1/office/timeline/hosted/migrations/upload,True,,,
+POST,/api/v1/office/timeline/hosted/migrations/upload-link,True,v1.timeline.historical_upload_link,,
+GET,/api/v1/office/timeline/hosted/migrations/{migration_id},True,v1.timeline.historical_migration,,
+POST,/api/v1/office/timeline/hosted/migrations/{migration_id}/batches,True,v1.timeline.apply_historical_batch,,
+POST,/api/v1/office/timeline/hosted/migrations/{migration_id}/execute-file,True,v1.timeline.execute_historical_file,,
+GET,/api/v1/office/timeline/hosted/migrations/{migration_id}/manifest,True,v1.timeline.historical_file_manifest,,
+GET,/api/v1/office/timeline/hosted/{event_id},True,v1.timeline.hosted_event,,"timeline-service.ts:272, timeline-service.ts:344"
+PUT,/api/v1/office/timeline/hosted/{event_id},True,v1.timeline.update_hosted_event,,"timeline-service.ts:272, timeline-service.ts:344"
+POST,/api/v1/office/timeline/hosted/{event_id}/archive,True,v1.timeline.archive_hosted_event,,timeline-service.ts:350
+POST,/api/v1/office/timeline/hosted/{event_id}/attest-instant,True,v1.timeline.attest_hosted_legal_instant,,
+POST,/api/v1/office/timeline/hosted/{event_id}/attest-instant/browser,True,,,timeline-service.ts:326
+GET,/api/v1/office/timeline/hosted/{event_id}/attest-instant/by-approval/{approval_id},True,v1.timeline.hosted_legal_instant_application,,
+GET,/api/v1/office/timeline/hosted/{event_id}/attest-instant/evidence,True,v1.timeline.hosted_legal_instant_evidence,,timeline-service.ts:312
+GET,/api/v1/office/timeline/{event_id}/imported-legal-history,True,v1.timeline.imported_legal_history,,
+GET,/api/v1/office/work-management/transcripts,True,v1.workspace.list_meeting_transcripts,,
+POST,/api/v1/office/work-management/transcripts,True,v1.workspace.import_meeting_transcript,,
+GET,/api/v1/office/work-management/transcripts/participants,True,v1.workspace.meeting_transcript_candidates,,
+GET,/api/v1/office/work-management/transcripts/{meeting_id},True,v1.workspace.get_meeting_transcript,,
+GET,/api/v1/office/workspace/audit,True,v1.workspace.read_audit,,
+GET,/api/v1/office/workspace/bootstrap,True,,,
+GET,/api/v1/office/workspace/help,True,v1.workspace.hosted_help,,
+GET,/api/v1/office/workspace/overview,True,v1.workspace.office_overview,,
+GET,/api/v1/office/workspace/preferences,True,v1.workspace.preferences,"workspace-service.ts:236, workspace-service.ts:242",
+PUT,/api/v1/office/workspace/preferences,True,v1.workspace.save_preferences,"workspace-service.ts:236, workspace-service.ts:242",
+PUT,/api/v1/office/workspace/preferences/finance-reports/{report},True,v1.workspace.save_finance_report_favorite,workspace-service.ts:258,
+PUT,/api/v1/office/workspace/preferences/process-list,True,v1.workspace.save_process_list_preference,workspace-service.ts:250,
+GET,/api/v1/office/workspace/search,True,v1.workspace.search_records,workspace-service.ts:196,
+GET,/api/v1/platform/deliveries,True,,,"platform-deliveries-service.ts:47, platform-deliveries-service.ts:74"
+POST,/api/v1/platform/deliveries/{request_id}/fail,True,,,platform-deliveries-service.ts:91
+POST,/api/v1/platform/deliveries/{request_id}/prepare,True,,,platform-deliveries-service.ts:80
+GET,/api/v1/platform/external-mcp-policy,True,,platform-external-mcp-service.ts:49,platform-external-mcp-service.ts:22
+PUT,/api/v1/platform/external-mcp-policy,True,,platform-external-mcp-service.ts:49,platform-external-mcp-service.ts:22
+GET,/api/v1/platform/mcp/connections,False,,,
+POST,/api/v1/platform/mcp/connections,False,,,
+DELETE,/api/v1/platform/mcp/connections/{connection_id},False,,,
+GET,/api/v1/platform/offices,True,,,"platform-offices-service.ts:66, platform-offices-service.ts:119, platform-offices-service.ts:138"
+POST,/api/v1/platform/offices,True,,,"platform-offices-service.ts:66, platform-offices-service.ts:119, platform-offices-service.ts:138"
+POST,/api/v1/platform/offices/activation-manual-link/delivery/preview,True,,,
+POST,/api/v1/platform/offices/activation-manual-link/delivery/send,True,,,
+POST,/api/v1/platform/offices/activation-manual-link/issue,True,,,
+POST,/api/v1/platform/offices/activation-manual-link/preview,True,,,
+GET,/api/v1/platform/offices/activations/{activation_id}/email,True,,,"platform-offices-service.ts:148, platform-offices-service.ts:153"
+POST,/api/v1/platform/offices/activations/{activation_id}/email,True,,,"platform-offices-service.ts:148, platform-offices-service.ts:153"
+POST,/api/v1/platform/offices/activations/{activation_id}/renew,True,,,
+POST,/api/v1/platform/offices/activations/{activation_id}/revoke,True,,,
+POST,/api/v1/platform/offices/invite,True,,,platform-offices-service.ts:141
+POST,/api/v1/platform/offices/plan,True,,,platform-offices-service.ts:135
+GET,/api/v1/platform/offices/{office_id}/access,True,,,platform-offices-service.ts:93
+POST,/api/v1/platform/offices/{office_id}/access/pause,True,,,
+POST,/api/v1/platform/offices/{office_id}/access/resume,True,,,
+GET,/api/v1/platform/offices/{office_id}/djen-collection,True,,,platform-offices-service.ts:108
+POST,/api/v1/platform/offices/{office_id}/djen-collection,True,,,platform-offices-service.ts:108
+GET,/api/v1/platform/offices/{office_id}/interface,True,,,platform-offices-service.ts:99
+POST,/api/v1/platform/offices/{office_id}/interface,True,,,platform-offices-service.ts:99
+GET,/api/v1/platform/offices/{office_id}/openwa-allocations,True,,,"platform-openwa-allocations-service.ts:11, platform-openwa-allocations-service.ts:38"
+POST,/api/v1/platform/offices/{office_id}/openwa-allocations,True,,,"platform-openwa-allocations-service.ts:11, platform-openwa-allocations-service.ts:38"
+POST,/api/v1/platform/offices/{office_id}/openwa-allocations/{session_id}/revoke,True,,,platform-openwa-allocations-service.ts:45
+GET,/api/v1/platform/offices/{office_id}/readiness,True,,platform-office-readiness-service.ts:24,
+GET,/api/v1/platform/procedure-guides,True,,,platform-procedure-guides-service.ts:13
+PUT,/api/v1/platform/procedure-guides/{source},True,,,
+GET,/api/v1/profiles/me,True,,,
+PATCH,/api/v1/profiles/me/onboarding,True,,,
+POST,/api/v1/webhooks/hosted-crm/{channel_id},False,,,
+POST,/api/v1/webhooks/resend-hosted-invitations,False,,,

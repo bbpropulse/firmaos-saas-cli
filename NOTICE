@@ -1,0 +1,7 @@
+FirmaOS SaaS CLI
+Copyright (c) 2026 Bruno Coutinho
+
+O terminal inclui o componente ReplSkin do projeto CLI-Anything,
+https://github.com/HKUDS/CLI-Anything, distribuído sob a licença Apache 2.0.
+A licença acompanha a distribuição em CLI-ANYTHING-LICENSE.
+As dependências instaladas separadamente mantêm as licenças de seus autores.
