@@ -51,7 +51,9 @@ class TestCLISubprocess:
 
     def test_dry_run(self, tmp_path):
         source = tmp_path / "payload.json"
-        source.write_text('{"title":"Tarefa fictícia","approval_token":"never-output-this"}')
+        source.write_text(
+            '{"title":"Tarefa fictícia","approval_token":"never-output-this"}', encoding="utf-8"
+        )
         res = run(
             tmp_path,
             "--json",

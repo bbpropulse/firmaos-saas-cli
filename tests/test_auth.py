@@ -18,13 +18,24 @@ import pytest
 from cli_anything.firmaos import auth_store
 from cli_anything.firmaos.auth import SCOPES, Auth, AuthError
 
-pytestmark = pytest.mark.skipif(os.name != "posix", reason="Uses the optional POSIX file store")
+file_store = pytest.mark.skipif(os.name != "posix", reason="Uses the optional POSIX file store")
 
 
 @pytest.fixture
 def issuer(tmp_path, monkeypatch):
     monkeypatch.setenv("FIRMAOS_CLI_HOME", str(tmp_path))
-    monkeypatch.setenv("FIRMAOS_CLI_STORAGE", "file")
+    if os.name == "nt":
+        # Keep the OAuth flow real on Windows, isolate the CI user's credential vault.
+        state = {}
+        vault = SimpleNamespace(
+            get_password=lambda service, user: state.get((service, user)),
+            set_password=lambda service, user, password: state.update({(service, user): password}),
+            delete_password=lambda service, user: state.pop((service, user), None),
+        )
+        monkeypatch.setattr(auth_store, "_keyring", lambda: vault)
+        monkeypatch.setenv("FIRMAOS_CLI_STORAGE", "keyring")
+    else:
+        monkeypatch.setenv("FIRMAOS_CLI_STORAGE", "file")
     provider = SimpleNamespace(
         exchanges=[],
         clients={},
@@ -163,7 +174,10 @@ def test_login_callback_is_bound_to_browser_verifier_and_profile(issuer, capsys)
     ]
     result = auth.login()
     assert result["mode"] == "perfil" and result["scopes"] == ["mcp:read", "mcp:operate"]
-    assert result == auth.status()
+    if os.name == "nt":
+        assert auth.status()["credentials_state"] == "vault_unchecked"
+    else:
+        assert result == auth.status()
     request = issuer.attempts[0]
     client = issuer.clients[request["client_id"]]
     exchange = issuer.exchanges[0]
@@ -181,8 +195,11 @@ def test_login_callback_is_bound_to_browser_verifier_and_profile(issuer, capsys)
     ).decode().rstrip("=")
     assert "fmos_" not in str(result) + str(capsys.readouterr())
     assert auth.token().startswith("fmos_oot_")
-    assert auth.store.path.stat().st_mode & 0o777 == 0o600
-    assert auth.store.path.parent.stat().st_mode & 0o777 == 0o700
+    if os.name == "posix":
+        assert auth.store.path.stat().st_mode & 0o777 == 0o600
+        assert auth.store.path.parent.stat().st_mode & 0o777 == 0o700
+    else:
+        assert "credentials" not in json.loads(auth.store.path.read_text())
     assert not Auth("outro", endpoint=issuer.endpoint).status()["authenticated"]
     assert not Auth(auth.profile).status()["authenticated"]
     assert not auth.logout()["authenticated"]
@@ -222,10 +239,11 @@ def test_chosen_scope_is_never_upgraded_and_only_one_process_rotates(issuer):
 def test_expired_token_renews_and_cannot_be_replayed_after_lost_response(issuer):
     auth = issuer.auth
     auth.login()
+    old = auth.token()
     data = json.loads(auth.store.path.read_text())
     data["expires"] = 1
     auth.store.path.write_text(json.dumps(data))
-    assert auth.token() != data["credentials"]["access_token"]
+    assert auth.token() != old
     issuer.reject = True
     with pytest.raises(AuthError, match="renovar") as exc:
         auth.token(rejected=auth.token())
@@ -282,9 +300,10 @@ def test_rejects_scope_widening_unsafe_files_and_names(issuer):
         issuer.auth.login("consulta")
     assert not issuer.auth.status()["authenticated"]
     issuer.auth.login()
-    issuer.auth.store.path.chmod(0o644)
-    with pytest.raises(AuthError, match="0600"):
-        issuer.auth.token()
+    if os.name == "posix":
+        issuer.auth.store.path.chmod(0o644)
+        with pytest.raises(AuthError, match="0600"):
+            issuer.auth.token()
     with pytest.raises(AuthError):
         Auth("../../arquivo")
     for address in (
@@ -320,6 +339,7 @@ def test_vault_unavailable_prevents_consent_without_leaking_details(issuer, monk
     assert not issuer.clients and "never-show-this" not in str(exc.value)
 
 
+@file_store
 def test_no_symlink_session_read(issuer, tmp_path):
     auth = issuer.auth
     auth.login()
@@ -351,7 +371,10 @@ def test_click_login_status_and_logout_use_same_private_session(issuer, monkeypa
     assert not run("status")["authenticated"]
     info = run("login")
     assert info["mode"] == "perfil" and info["profile"] == "equipe"
-    assert run("status") == info
+    if os.name == "nt":
+        assert run("status")["credentials_state"] == "vault_unchecked"
+    else:
+        assert run("status") == info
     assert not run("logout")["authenticated"]
     assert not run("status")["authenticated"]
     assert len(issuer.clients) == len(issuer.callbacks) == 1
@@ -360,7 +383,7 @@ def test_click_login_status_and_logout_use_same_private_session(issuer, monkeypa
 @pytest.mark.parametrize(
     "store,state,authenticated",
     [
-        ("file", "incomplete", False),
+        pytest.param("file", "incomplete", False, marks=file_store),
         ("keyring", "vault_unchecked", None),
     ],
 )

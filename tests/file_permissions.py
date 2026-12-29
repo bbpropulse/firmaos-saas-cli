@@ -21,12 +21,16 @@ def set_access(path, mode):
     finally:
         token.Close()
     other = "(A;;GR;;;WD)" if mode == 0o644 else ""
-    sd = sec.ConvertStringSecurityDescriptorToSecurityDescriptor(f"D:P(A;;FA;;;{sid}){other}", 1)
+    sd = sec.ConvertStringSecurityDescriptorToSecurityDescriptor(
+        f"O:{sid}D:P(A;;FA;;;{sid}){other}", 1
+    )
     sec.SetNamedSecurityInfo(
         str(path),
         sec.SE_FILE_OBJECT,
-        ctypes.c_int32(sec.DACL_SECURITY_INFORMATION | 0x80000000).value,
-        None,
+        ctypes.c_int32(
+            sec.DACL_SECURITY_INFORMATION | sec.OWNER_SECURITY_INFORMATION | 0x80000000
+        ).value,
+        sd.GetSecurityDescriptorOwner(),
         None,
         sd.GetSecurityDescriptorDacl(),
         None,

@@ -159,7 +159,7 @@ def open_input(path: Path, *, private: bool = False) -> int:
         info = os.fstat(fd)
         if not stat.S_ISREG(info.st_mode) or not os.path.samestat(before, info):
             raise ValueError("Arquivo substituído durante a abertura.")
-        if private and (info.st_uid != os.geteuid() or info.st_mode & 0o077 or info.st_nlink != 1):
+        if private and (not hasattr(os, "geteuid") or info.st_uid != os.geteuid() or info.st_mode & 0o077 or info.st_nlink != 1):
             raise ValueError("Use um arquivo regular privado da própria conta com permissão 0600")
         return fd
     except BaseException:
