@@ -152,6 +152,8 @@ def open_input(path: Path, *, private: bool = False) -> int:
     if os.name == "nt":
         return _windows_descriptor(path, create=False, private=private)
     before = path.lstat()
+    if stat.S_ISLNK(before.st_mode):
+        raise OSError("Use um arquivo regular sem links.")
     if not stat.S_ISREG(before.st_mode):
         raise ValueError("Use um arquivo regular sem links.")
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))

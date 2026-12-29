@@ -1,6 +1,7 @@
 """Exercise native connection management with the official transport and a fake opener."""
 
 import json
+import os
 from io import BytesIO
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -77,7 +78,14 @@ def test_list_issue_revoke_use_distinct_audiences(
         if method == "GET":
             data = {"connections": [{**public, "token": token, "credentials": SESSION}]}
         elif method == "POST":
-            assert is_private(tmp_path / "pessoal")
+            output = tmp_path / "pessoal"
+            if os.name == "nt":
+                # The issuing process holds an exclusive handle until the token is saved.
+                with pytest.raises(PermissionError) as locked:
+                    output.read_bytes()
+                assert locked.value.winerror == 32 or locked.value.errno == 13
+            else:
+                assert is_private(output)
             body = {"label": "Teste"}
             if writable:
                 body["allow_write"] = True
@@ -100,6 +108,7 @@ def test_list_issue_revoke_use_distinct_audiences(
     result = invoke("emitir", role, office, *BODY, *extra, "--confirmar")
     assert result["endpoint"] == ORIGIN + endpoint
     assert result["conexao"] == public
+    assert is_private(tmp_path / "pessoal")
     assert (tmp_path / "pessoal").read_text() == token + "\n"
     revoked = invoke("revogar", role, office, "--conexao", CONNECTION, "--confirmar")
     assert revoked["conexao_revogada"] == CONNECTION
