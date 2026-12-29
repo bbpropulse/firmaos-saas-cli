@@ -2,12 +2,14 @@
 
 import json
 import re
+from pathlib import PurePosixPath
 from urllib.parse import parse_qs, unquote, urlsplit
 from uuid import UUID
 
 import click
 import httpx
 
+from .core.contracts import format_checker
 from .core.mcp import Failure
 from .core.parameters import reject_number, unique
 from .native_originals import _HOST
@@ -20,7 +22,57 @@ _MAX = 32768
 _UPLOAD = "/storage/v1/object/upload/sign/documents/"
 
 
-def _object(response):
+_PORTAL_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png"}
+_GED_EXTENSIONS = _PORTAL_EXTENSIONS | {
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
+    ".txt",
+    ".csv",
+    ".md",
+    ".gif",
+    ".webp",
+    ".zip",
+    ".rar",
+}
+
+
+def check_upload(path, body):
+    """Validate the raw request before reading credentials or making a reservation."""
+    if path not in (_DOCUMENT, _PORTAL):
+        return
+    name = body["filename"].strip()
+    file = PurePosixPath(name)
+    if not name or file.name != name or "\\" in name or not name.isprintable():
+        raise click.UsageError("Informe filename com um nome de arquivo simples, sem caminho.")
+    if path == _PORTAL and file.suffix.lower() not in _PORTAL_EXTENSIONS:
+        raise click.UsageError("No Portal, use um arquivo PDF, JPG ou PNG.")
+    if path == _DOCUMENT:
+        if file.suffix.lower() not in _GED_EXTENSIONS:
+            raise click.UsageError("O formato do arquivo não é aceito no GED.")
+        if body.get("client_id") is not None:
+            try:
+                UUID(body["client_id"])
+            except ValueError:
+                raise click.UsageError("Informe um UUID válido em client_id.") from None
+
+
+def _storage_name(filename):
+    """Match StorageService.upload_destination, including PDF case normalization."""
+    name = filename.strip()
+    pdf = name.lower().endswith(".pdf")
+    if pdf:
+        name = name[:-4].strip()
+    slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", name).strip("-._") or "document"
+    if pdf and not slug.endswith(".pdf"):
+        slug += ".pdf"
+    return slug
+
+
+def _object(response, *, limit=_MAX):
     if (
         response.headers.get("content-type", "").split(";")[0].strip().lower() != "application/json"
         or "content-range" in response.headers
@@ -28,7 +80,7 @@ def _object(response):
         raise ValueError
     raw = bytearray()
     for chunk in response.iter_bytes():
-        if len(raw) + len(chunk) > _MAX:
+        if len(raw) + len(chunk) > limit:
             raise ValueError
         raw.extend(chunk)
     length = response.headers.get("content-length")
@@ -68,18 +120,19 @@ def _validate_reservation(path, data, body):
         or not url.startswith("https://" + _HOST + _UPLOAD)
     ):
         raise ValueError
-    # Bind the signed URL to the same upload, storage key and (when supplied) client.
+    # Only the Portal derives the client from the account instead of the request.
     owner, office, client, job, folder, filename = name.split("/")
+    expected_client = str(UUID(body["client_id"])) if body.get("client_id") else "no-client"
     parsed = urlsplit(url)
     if (
         str(UUID(owner)) != owner
         or office != "office"
         or job != upload_id
         or folder != "input"
-        or not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9._-]*", filename)
+        or filename != _storage_name(body["filename"])
         or (client != "no-client" and str(UUID(client)) != client)
         or (path == _PORTAL and client == "no-client")
-        or (body.get("client_id") and UUID(client) != UUID(body["client_id"]))
+        or (path == _DOCUMENT and client != expected_client)
         or parsed.netloc != _HOST
         or parsed.fragment
         or unquote(parsed.path, errors="strict") != _UPLOAD + name
@@ -89,6 +142,50 @@ def _validate_reservation(path, data, body):
 
 
 _INVALID = (click.UsageError, KeyError, ValueError, TypeError, RecursionError, httpx.HTTPError)
+
+
+def note(response, body, target):
+    """Confirm the note and its links before publishing any local receipt."""
+    try:
+        if response.status_code != 201:
+            raise ValueError
+        # Up to 20,000 Unicode characters, including escaped surrogate pairs.
+        data, raw = _object(response, limit=256 * 1024)
+        for key in ("id", "user_id", "client_id"):
+            value = data[key]
+            if not isinstance(value, str) or str(UUID(value)) != value:
+                raise ValueError
+        # A process-only request derives the client from the named process.
+        expected_process = str(UUID(body["process_id"])) if body.get("process_id") else None
+        if data["process_id"] != expected_process:
+            raise ValueError
+        if body.get("client_id") and data["client_id"] != str(UUID(body["client_id"])):
+            raise ValueError
+        for key in ("created_at", "updated_at"):
+            if not isinstance(data[key], str) or not format_checker().conforms(
+                data[key], "date-time"
+            ):
+                raise ValueError
+        if (
+            data["title"] != body["title"].strip()
+            or data["content"] != body["content"]
+            or data["is_pinned"] is not body.get("is_pinned", False)
+            or data["note_type"] != body.get("note_type", "general")
+            or any(
+                data.get(k) is not None and not isinstance(data[k], str)
+                for k in ("client_name", "process_number")
+            )
+        ):
+            raise ValueError
+    except _INVALID:
+        raise Failure(
+            "Resultado incerto ao criar a nota. Consulte as notas do cliente ou processo antes de repetir.",
+            5,
+        ) from None
+    if target is not None:
+        target.write(raw)
+        return {}
+    return data
 
 
 def save(path, response, body, target):

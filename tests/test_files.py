@@ -72,6 +72,7 @@ def transport():
                     "items": [
                         {
                             "status": "pending",
+                            "approval_id": ids[index],
                             "idempotency_key": row["idempotency_key"],
                             "index": index,
                         }

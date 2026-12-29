@@ -352,6 +352,7 @@ def execute(
         params,
         body,
         has_json=corpo is not None,
+        session=sessao is not None,
         form=form_data,
         files=[name for name, _ in uploads],
         profile=profile,
@@ -462,6 +463,8 @@ def execute(
                 )
             if invitation:
                 result = native_invitations.save_link(modelo, response, expected, target)
+            elif method == "POST" and modelo == "/api/v1/office/notes":
+                result = clean(native_receipts.note(response, body, target))
             elif method == "POST" and modelo in native_receipts.RECEIPTS:
                 result = native_receipts.save(modelo, response, body, target)
             elif method == "GET" and modelo == native_downloads.AUDIT:

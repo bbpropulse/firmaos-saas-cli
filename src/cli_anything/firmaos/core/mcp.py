@@ -10,7 +10,7 @@ import click
 import httpx
 
 from .. import __version__
-from .contracts import effective_schema, local_tool
+from .contracts import effective_schema, grouped_operation, local_tool
 
 PROTOCOL = "2025-06-18"
 _HISTORY_LINK = re.compile(r"/mcp\\?/historico#", re.IGNORECASE)
@@ -63,6 +63,13 @@ def _valid_block(block):
     return False
 
 
+def receipt_payload(data):
+    """Look past FastMCP result wrappers without modifying the CLI output."""
+    while isinstance(data, dict) and len(data) == 1 and "result" in data:
+        data = data["result"]
+    return data
+
+
 def unwrap(result, *, written=False):
     """Validate even raw envelopes. FastMCP can omit text in structured replies."""
     invalid = (
@@ -98,10 +105,10 @@ def unwrap(result, *, written=False):
             else:
                 parts.append(item)
         data = parts[0] if len(parts) == 1 else parts
-    if written and (
-        data is None or data == [] or data == {} or (isinstance(data, str) and not data.strip())
-    ):
-        raise Failure(invalid, 5)
+    if written:
+        receipt = receipt_payload(data)
+        if not receipt or (isinstance(receipt, str) and not receipt.strip()):
+            raise Failure(invalid, 5)
     return data
 
 
@@ -280,6 +287,7 @@ class McpClient:
         return spec
 
     def call(self, name, arguments, *, progress=None, raw=False):
+        grouped = grouped_operation(name, arguments)
         self.initialize()
         params = {"name": name, "arguments": arguments}
         if progress:
@@ -293,6 +301,10 @@ class McpClient:
                 spec = local_tool(name)
             except click.UsageError:
                 spec = {}
-        written = spec.get("annotations", {}).get("readOnlyHint") is not True
+        written = (
+            grouped["mutating"]
+            if grouped
+            else spec.get("annotations", {}).get("readOnlyHint") is not True
+        )
         value = unwrap(result, written=written)
         return result if raw else value

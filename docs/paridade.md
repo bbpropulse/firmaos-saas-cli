@@ -29,7 +29,7 @@ firmaos --dry-run web abrir plataforma/escritorios
 
 ## O que foi conferido
 
-A versão 1.4.0 usa o servidor e a interface de `af4a20f2`. O terminal oferece os dois atalhos do CRM, `atendimentos/pipeline` para o funil e `atendimentos/board` para o quadro anterior. A conta aberta no navegador determina a visão disponível. Consulte os [resultados por perfil](../tests/TEST.md).
+A versão 1.5.0 usa o servidor e a interface de `e9d33550`. O terminal oferece os dois atalhos do CRM, `atendimentos/pipeline` para o funil e `atendimentos/board` para o quadro anterior. A conta aberta no navegador determina a visão disponível. Consulte os [resultados por perfil](../tests/TEST.md).
 
 O [inventário de contratos](paridade.csv) cruza a lista permitida do SaaS com as rotas locais de FastAPI e o catálogo empacotado. Uma linha representa um método e um modelo de caminho. O mesmo caminho pode admitir vários métodos. Uma única tarefa do usuário pode envolver várias linhas, validações, aprovações e respostas.
 
@@ -54,7 +54,7 @@ firmaos api listar /office/tasks
 firmaos api descrever GET /api/v1/office/tasks
 ```
 
-O CLI 1.4.0 também traz 589 nomes de ferramentas dos três serviços e 627 operações com alias para validação local. Dessas operações, 21 admitem envio em lote. A descoberta online continua a usar o perfil real. `api descrever` informa a modalidade e a credencial. As rotas de bloco do CRM e as exportações que a interface compõe no navegador têm comandos específicos no [guia do terminal](../README.md).
+O CLI 1.5.0 também traz 589 nomes de ferramentas dos três serviços e 627 operações com alias para validação local. Dessas operações, 21 admitem envio em lote. A descoberta online continua a usar o perfil real. `api descrever` informa a modalidade e a credencial. As rotas de bloco do CRM e as exportações que a interface compõe no navegador têm comandos específicos no [guia do terminal](../README.md).
 
 ## Diferenças relevantes
 

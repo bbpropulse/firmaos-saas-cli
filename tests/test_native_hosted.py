@@ -72,7 +72,21 @@ def test_session_key_requires_consumed_header(session, httpx_mock):
         assert "--chave" in blocked([*args, "--chave", ID], session, httpx_mock)
     preview = json.loads(call(*args, dry=True).stdout)
     assert not preview["aceita_chave"] and not preview["chave_informada"]
-    httpx_mock.add_response(status_code=201, json={"ok": True})
+    httpx_mock.add_response(
+        status_code=201,
+        json={
+            "id": ID,
+            "user_id": OFFICE,
+            "client_id": CLIENT,
+            "process_id": None,
+            "title": "Lembrete",
+            "content": "Conteúdo",
+            "note_type": "general",
+            "is_pinned": False,
+            "created_at": STAMP,
+            "updated_at": STAMP,
+        },
+    )
     assert call(*args).exit_code == 0
     assert "Idempotency-Key" not in httpx_mock.get_requests()[-1].headers
     args = request("POST", "tasks", {"title": "Conferir"}) + ["--chave", ID]
@@ -188,6 +202,8 @@ def test_private_replies_require_complete_confirmation(mode, route, tmp_path, se
     destination = tmp_path / "recibo.json"
     ticket = route.endswith("/ticket")
     body = None if ticket else {"filename": "documento.pdf"}
+    if not ticket and route.startswith(BASE):
+        body["client_id"] = CLIENT
     args = [*request("POST", route, body), "--saida", str(destination)]
     status = 200 if ticket else 201
     secret = "fmos_delivery_" + "f" * 43

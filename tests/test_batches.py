@@ -359,7 +359,7 @@ def test_partial_communication_failure_leaves_private_batch_receipt(run, tmp_pat
         size = 100
         rows = [{"body": {"title": f"privado-{n}"}} for n in range(size + 1)]
     command += ["--confirmar", "--recibo", str(receipt)]
-    group = {"approval_ids": [str(uuid4())]}
+    group = {"approval_ids": [str(uuid4()) for _ in range(size)]}
 
     def response(tool, args):
         if len(run.calls) == 2:
@@ -371,7 +371,12 @@ def test_partial_communication_failure_leaves_private_batch_receipt(run, tmp_pat
         return {
             "operation_id": args["operation_id"],
             "items": [
-                {"index": i, "idempotency_key": row["idempotency_key"], "status": "pending"}
+                {
+                    "index": i,
+                    "idempotency_key": row["idempotency_key"],
+                    "status": "pending",
+                    "approval_id": group["approval_ids"][i],
+                }
                 for i, row in enumerate(args["items"])
             ],
             "approval_batches": [group],

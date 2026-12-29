@@ -177,6 +177,29 @@ def diagnostico(obj):
 _in_repl = ContextVar("firmaos_in_repl", default=False)
 
 
+def _split_line(line: str) -> list[str]:
+    """Keep path separators on all systems, even for a manifest from another OS."""
+    # shlex drops bare backslashes in POSIX mode, which can select a different
+    # file. Keep its quoting and escaped spaces, including escaped JSON quotes.
+    chars = []
+    quote = None
+    it = iter(enumerate(line))
+    for pos, char in it:
+        if char == "\\" and quote != "'":
+            after = line[pos + 1 : pos + 2]
+            if after and (after == '"' or (not quote and (after == "'" or after.isspace()))):
+                chars.extend((char, next(it)[1]))
+                continue
+            chars.append(char)
+        elif char in {"'", '"'}:
+            if quote == char:
+                quote = None
+            elif not quote:
+                quote = char
+        chars.append(char)
+    return shlex.split("".join(chars))
+
+
 @cli.command()
 @click.pass_obj
 def repl(obj):
@@ -224,7 +247,7 @@ def repl(obj):
                 raise
             continue
         try:
-            parts = shlex.split(line)
+            parts = _split_line(line)
         except ValueError:
             failed = report(click.UsageError("Confira as aspas do comando."), obj["json"])
             if not interactive:

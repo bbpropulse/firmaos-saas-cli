@@ -34,6 +34,7 @@ from .batches import (
     uuid_string,
 )
 from .core.contracts import validate_inputs
+from .core.mcp import Failure
 from .terminal import hosted_mcp_access as access
 
 _PART = 336 * 1024
@@ -44,6 +45,60 @@ _OFFICE_MCP = access._DEFAULT_ORIGIN + "/mcp"
 _SHA = re.compile(r"[0-9a-f]{64}")
 _COMPLETE = "v1.documents.complete_mcp_upload"
 _MIME = re.compile(r"[a-zA-Z0-9!#$&^_.+-]+/[a-zA-Z0-9!#$&^_.+-]+")
+
+
+# Only the built-in table, never the local registry or /etc/mime.types.
+# Pin formats with inconsistent defaults across supported Python versions.
+_TYPES = mimetypes.MimeTypes(filenames=())
+for _suffix, _content_type in {
+    ".csv": "text/csv",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ".odt": "application/vnd.oasis.opendocument.text",
+    ".ods": "application/vnd.oasis.opendocument.spreadsheet",
+    ".xml": "application/xml",
+    ".rtf": "application/rtf",
+    ".webp": "image/webp",
+}.items():
+    _TYPES.add_type(_content_type, _suffix)
+
+
+def _resume(path):
+    if path is None:
+        return {}
+    try:
+        with os.fdopen(access.open_input(path, private=True), "r", encoding="utf-8") as stream:
+            prior = read_input(stream)
+    except (OSError, ValueError):
+        raise click.UsageError("Use o recibo privado original do GED.") from None
+    if (
+        not isinstance(prior, dict)
+        or prior.get("operation_id") != _COMPLETE
+        or not isinstance(prior.get("office_id"), str)
+        or prior["office_id"] != uuid_string(prior["office_id"])
+        or not isinstance(prior.get("input_digest"), str)
+        or not _SHA.fullmatch(prior["input_digest"])
+        or type(prior.get("total_items")) is not int
+        or (
+            "upload_plan" in prior
+            and (
+                not isinstance(prior["upload_plan"], list)
+                or len(prior["upload_plan"]) != prior["total_items"]
+            )
+        )
+    ):
+        raise click.UsageError("Recibo de envio ao GED inválido.")
+    return prior
+
+
+def _resume_option(command):
+    return click.option(
+        "--retomar",
+        type=click.Path(path_type=Path, exists=True, dir_okay=False),
+        metavar="RECIBO",
+        help="Confira o escritório e reutilize os tipos MIME e IDs do recibo privado anterior.",
+    )(command)
 
 
 @dataclass(frozen=True)
@@ -67,12 +122,26 @@ def _source(path):
         raise click.UsageError("Não foi possível ler o documento local.") from exc
 
 
-def _prepare(path, metadata, mime, request_id, expected=None):
+def _prepare(path, metadata, mime, request_id, expected=None, *, prior=None, index=0):
     if not isinstance(metadata, dict):
         raise click.UsageError("Use um objeto JSON para os metadados em dados.")
     if "filename" in metadata and metadata["filename"] != path.name:
         raise click.UsageError("O nome em dados.filename deve coincidir com o arquivo local.")
-    mime = mime or mimetypes.guess_type(str(path))[0] or "application/octet-stream"
+    if prior and "upload_plan" in prior:
+        plan = prior["upload_plan"]
+        saved = plan[index] if index < len(plan) else None
+        if (
+            not isinstance(saved, dict)
+            or not isinstance(saved.get("mime_type"), str)
+            or not saved["mime_type"]
+            or not isinstance(saved.get("request_id"), str)
+            or (mime is not None and mime != saved["mime_type"])
+            or (request_id is not None and str(request_id) != saved["request_id"])
+        ):
+            raise click.UsageError("Tipo MIME ou identificador divergente do recibo original.")
+        mime, request_id = saved["mime_type"], saved["request_id"]
+    if mime is None:
+        mime = _TYPES.guess_type(path.name)[0] or "application/octet-stream"
     if not isinstance(mime, str) or len(mime) > 255 or not _MIME.fullmatch(mime):
         raise click.UsageError("O tipo MIME do documento é inválido.")
     info = {"name": path.stem, "filename": path.name, **metadata}
@@ -99,7 +168,7 @@ def _prepare(path, metadata, mime, request_id, expected=None):
     return _File(path, args)
 
 
-def _manifest(stream):
+def _manifest(stream, prior=None):
     root = (
         Path.cwd()
         if getattr(stream, "name", "-") in ("-", "<stdin>")
@@ -136,6 +205,8 @@ def _manifest(stream):
                 row.get("mime_type"),
                 row.get("request_id"),
                 row.get("sha256"),
+                prior=prior,
+                index=n - 1,
             )
         except click.UsageError as exc:
             raise click.UsageError(f"Item {n} do manifesto. {exc.format_message()}") from exc
@@ -270,7 +341,13 @@ def _plan(entries):
     return [*counts, count]
 
 
-def _transfer(entries, stage, receipt):
+def _transfer(entries, stage, receipt, prior=None):
+    input_digest = digest([e.arguments for e in entries])
+    if prior and (prior["total_items"] != len(entries) or prior["input_digest"] != input_digest):
+        raise click.UsageError(
+            "O manifesto diverge do recibo. Preserve conteúdo, ordem, dados, tipo MIME e IDs. "
+            "Para recibos 1.4.0, use o MIME original em --mime ou no campo mime_type."
+        )
     if dry_run():
         emit(
             {
@@ -280,6 +357,7 @@ def _transfer(entries, stage, receipt):
                 "uploads": [
                     {
                         "request_id": entry.arguments["request_id"],
+                        "mime_type": entry.arguments["mime_type"],
                         "file_size": entry.arguments["file_size"],
                         "parts": (entry.arguments["file_size"] + _PART - 1) // _PART,
                     }
@@ -291,7 +369,14 @@ def _transfer(entries, stage, receipt):
     mcp = client()
     report = {
         "stage_only": stage,
-        "input_digest": digest([e.arguments for e in entries]),
+        "input_digest": input_digest,
+        **({"office_id": prior["office_id"]} if prior else {}),
+        # journal persists the whole plan before the first upload, including
+        # rows not yet admitted. Exclude paths, metadata and file contents.
+        "upload_plan": [
+            {"mime_type": entry.arguments["mime_type"], "request_id": entry.arguments["request_id"]}
+            for entry in entries
+        ],
         "operation_id": _COMPLETE,
         "phase": "uploading",
         "total_items": len(entries),
@@ -466,8 +551,19 @@ def download(documento, saida, sha256):
 )
 @click.option("--confirmar", is_flag=True)
 @receipt_option
+@_resume_option
 def upload(
-    arquivo, nome, processo, cliente, dados, request_id, mime, somente_enviar, confirmar, recibo
+    arquivo,
+    nome,
+    processo,
+    cliente,
+    dados,
+    request_id,
+    mime,
+    somente_enviar,
+    confirmar,
+    recibo,
+    retomar,
 ):
     """Transfira até 50 MiB e prepare a aprovação pelo chat.
 
@@ -481,7 +577,10 @@ def upload(
             if key in metadata and metadata[key] != str(value):
                 raise click.UsageError(f"Valores divergentes para {key}.")
             metadata[key] = str(value)
-    _transfer([_prepare(arquivo, metadata, mime, request_id)], somente_enviar, recibo)
+    prior = _resume(retomar)
+    _transfer(
+        [_prepare(arquivo, metadata, mime, request_id, prior=prior)], somente_enviar, recibo, prior
+    )
 
 
 @ged.command("lote")
@@ -489,7 +588,8 @@ def upload(
 @click.option("--somente-enviar", is_flag=True)
 @click.option("--confirmar", is_flag=True)
 @receipt_option
-def upload_batch(manifesto, somente_enviar, confirmar, recibo):
+@_resume_option
+def upload_batch(manifesto, somente_enviar, confirmar, recibo, retomar):
     """Transfira um manifesto JSON ou JSONL e prepare grupos de até 100 arquivos.
 
     Em cada linha use arquivo relativo à pasta do manifesto e, se necessário,
@@ -499,7 +599,8 @@ def upload_batch(manifesto, somente_enviar, confirmar, recibo):
     com os mesmos arquivos para continuar.
     """
     require_confirmation(confirmar)
-    _transfer(_manifest(manifesto), somente_enviar, recibo)
+    prior = _resume(retomar)
+    _transfer(_manifest(manifesto, prior), somente_enviar, recibo, prior)
 
 
 @ged.command("consultar")
@@ -507,6 +608,53 @@ def upload_batch(manifesto, somente_enviar, confirmar, recibo):
 def progress(upload_id):
     """Confira a validade, as partes faltantes ou o recibo de um envio."""
     emit(client().call("consultar_envio_documento", {"upload_id": str(upload_id)}))
+
+
+def _finish_receipt(data, expected, approval):
+    # An approval preview binds the upload in its target and its GED snapshot.
+    # Completed replays may carry only the persistent IDs in the ledger.
+    invalid = f"Conclusão não confirmada. Use firmaos ged consultar {expected} antes de repetir."
+    if not isinstance(data, dict):
+        raise Failure(invalid, 5)
+    status = data.get("status")
+    if status in ("conflict", "rejected", "expired", "failed", "error"):
+        raise Failure(invalid, 1)
+    if (
+        data.get("operation_id", _COMPLETE) != _COMPLETE
+        or data.get("upload_id", expected) != expected
+        or data.get("http_status", 200) not in (200, 201)
+    ):
+        raise Failure(invalid, 5)
+    try:
+        if status in ("pending", "approved") and approval is None:
+            preview = data["payload_preview"]
+            identifier = _receipt_id(data["approval_id"])
+            if (
+                data.get("id", identifier) != identifier
+                or preview["path_parameters"]["upload_id"] != expected
+                or preview["ged_upload"]["upload_id"] != expected
+            ):
+                raise ValueError
+        elif status == "completed":
+            if approval is not None and data.get("approval_id", approval) != approval:
+                raise ValueError
+            replayed = data.get("replayed", False)
+            ids = data["result_ids"] if replayed is True else data
+            if (
+                type(replayed) is not bool
+                or ids["upload_id"] != expected
+                or _receipt_id(ids["document_id"]) != data.get("document_id", ids["document_id"])
+                or (
+                    "file_size" in data
+                    and (type(data["file_size"]) is not int or not 0 < data["file_size"] <= _MAX)
+                )
+                or ("sha256" in data and not _SHA.fullmatch(data["sha256"]))
+            ):
+                raise ValueError
+        else:
+            raise ValueError
+    except (ValueError, TypeError, KeyError, _ReceiptMismatch):
+        raise Failure(invalid, 5) from None
 
 
 @ged.command("concluir")
@@ -519,7 +667,10 @@ def finish(upload_id, aprovacao, confirmar):
     args = {"upload_id": str(upload_id), "confirm": True}
     if aprovacao:
         args["approval_id"] = str(aprovacao)
-    emit(client().call("concluir_envio_documento", args))
+    result = client().call("concluir_envio_documento", args)
+    if not dry_run():
+        _finish_receipt(result, args["upload_id"], args.get("approval_id"))
+    emit(result)
 
 
 def register(group: click.Group):

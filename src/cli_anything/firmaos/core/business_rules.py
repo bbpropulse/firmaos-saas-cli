@@ -2,9 +2,10 @@
 
 import re
 from copy import deepcopy
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time
 from decimal import Decimal, InvalidOperation
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 import click
 
@@ -72,20 +73,60 @@ def project_revisions(catalog):
     return catalog
 
 
+# The hosted service has a single office calendar. Use the same IANA rules on
+# all platforms, including Windows, regardless of the terminal's local time.
+_OFFICE_ZONE = ZoneInfo("America/Recife")
+
+
+def office_today() -> date:
+    return datetime.now(_OFFICE_ZONE).date()
+
+
 def check_event_period(body):
-    """Compare instants, not clock labels. A partial edit needs the current server row."""
-    if not isinstance(body, dict) or body.get("start_at") is None or body.get("end_at") is None:
+    """Compare supplied instants. Partial edits may still need the server row."""
+    if not isinstance(body, dict):
         return
-    try:
-        start, end = (
-            datetime.fromisoformat(body[field].upper()) for field in ("start_at", "end_at")
-        )
-    except (TypeError, ValueError, AttributeError):
-        raise click.UsageError("Informe as datas do compromisso com fuso horário.") from None
-    if start.tzinfo is None or end.tzinfo is None or end <= start:
+    instants = []
+    for field in ("start_at", "end_at"):
+        value = body.get(field)
+        if value is None:
+            continue
+        try:
+            instant = datetime.fromisoformat(value.upper())
+            if instant.tzinfo is None:
+                raise ValueError
+            local = instant.astimezone(_OFFICE_ZONE)
+        except (TypeError, ValueError, AttributeError, OverflowError):
+            raise click.UsageError("Informe as datas do compromisso com fuso horário.") from None
+        if body.get("all_day") is True and local.time() != time.min:
+            raise click.UsageError(
+                "Para dia inteiro, use a meia-noite do escritório (America/Recife) no início e no fim."
+            )
+        instants.append(instant)
+    if len(instants) == 2 and instants[1] <= instants[0]:
         raise click.UsageError(
             "O fim do compromisso deve ser posterior ao início. Confira os fusos."
         )
+
+
+def _check_payment_date(payment):
+    if not isinstance(payment, dict) or payment.get("payment_date") is None:
+        return
+    try:
+        paid = date.fromisoformat(payment["payment_date"])
+    except (TypeError, ValueError):
+        raise click.UsageError("Informe payment_date no formato AAAA-MM-DD.") from None
+    if paid > office_today():
+        raise click.UsageError("A data da baixa não pode ser futura. Agende o lançamento.")
+
+
+def _check_expense_patch(body):
+    changes = body.keys() - {"expected_updated_at", "duplicate_confirmation"}
+    if not changes:
+        raise click.UsageError("Informe pelo menos um campo da despesa para alterar.")
+    for key in ("description", "amount", "category"):
+        if key in changes and (body[key] is None or not str(body[key]).strip()):
+            raise click.UsageError(f"Preencha {key} para alterar a despesa.")
 
 
 def check_expense(body):
@@ -149,7 +190,7 @@ def _check_process_fields(body, *, creating):
             ) from None
         # Hosted office_today defaults to Recife (UTC-03), independent of the
         # operator's timezone. The server checks its own clock on submission.
-        if end > datetime.now(timezone(timedelta(hours=-3))).date():
+        if end > office_today():
             raise click.UsageError("O encerramento não pode ter data futura.")
 
 
@@ -220,6 +261,7 @@ _TOOLS = {
     "cadastrar_despesa": "v1.finance.create_expense",
     "parcelar_despesa": "v1.finance.create_expense_installments",
     "editar_despesa": "v1.finance.update_expense",
+    "registrar_recebimento_de_honorario": "v1.finance.record_fee_payment",
     "registrar_pagamento_de_despesa": "v1.finance.record_expense_payment",
 }
 
@@ -237,5 +279,12 @@ def validate_business(alias, body):
         "v1.finance.create_expense_installments",
         "v1.finance.update_expense",
         "v1.finance.record_expense_payment",
-    ):
+        "v1.finance.record_fee_payment",
+    ) and isinstance(body, dict):
+        if alias == "v1.finance.update_expense":
+            _check_expense_patch(body)
+        elif alias == "v1.finance.create_expense":
+            _check_payment_date(body.get("historical_payment"))
+        elif alias in ("v1.finance.record_expense_payment", "v1.finance.record_fee_payment"):
+            _check_payment_date(body)
         check_expense(body)

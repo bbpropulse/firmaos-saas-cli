@@ -34,13 +34,16 @@ def invoke():
             return {"escritorio_id": call.office}
         call.sent.append((tool, arguments))
         if tool == "processa_submit_batch":
+            ids = [str(UUID(int=i + 100)) for i in range(len(arguments["items"]))]
             return {
+                "approval_batches": [{"approval_ids": ids}] if arguments["prepare"] else [],
                 "operation_id": arguments["operation_id"],
                 "items": [
                     {
                         "index": index,
                         "idempotency_key": row["idempotency_key"],
                         "status": "pending" if arguments["prepare"] else "completed",
+                        **({"approval_id": ids[index]} if arguments["prepare"] else {}),
                     }
                     for index, row in enumerate(arguments["items"])
                 ],

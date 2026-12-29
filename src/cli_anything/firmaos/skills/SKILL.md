@@ -3,7 +3,7 @@ name: cli-anything-firmaos
 description: Use o FirmaOS SaaS pelo terminal para consultar ou operar o escritório, tarefas, processos, CRM, financeiro, GED, lotes e aprovações com o perfil autorizado. Inclui OAuth no navegador, ferramentas MCP, API da interface, Portal e Central.
 ---
 
-# FirmaOS SaaS CLI 1.4.0
+# FirmaOS SaaS CLI 1.5.0
 
 Use `firmaos` ou `firmaos-saas-cli`. Use o wheel na versão oficial de https://github.com/bbpropulse/firmaos-saas-cli/releases ou `uv tool install .` na pasta com setup.py. Requer Python 3.11 ou posterior. Use as opções globais antes do comando. Para obter os argumentos de uma subação, use `firmaos GRUPO AÇÃO --help`.
 
@@ -59,3 +59,12 @@ Use inteiros para limites e deslocamentos. Na Central, diferencie ferramentas e 
 - Use `--preparar` para parcelamento de despesa, restaurações da lixeira e remoção de compromisso. Após a aprovação repita os dados e a chave com `--confirmar --aprovacao UUID`.
 - Em API com sessão nativa, só os quatro cadastros manuais de tarefa, evento, contato e oportunidade aceitam `--chave` UUID no cabeçalho. Para notas, confira o cadastro antes de repetir.
 - No Windows use arquivos privados em NTFS. No Linux e no macOS mantenha os arquivos privados com permissão 0600. A prévia de logotipo exige uma imagem PNG ou JPEG decodificável de até 25 megapixels, com um quadro.
+
+
+## Atualização para 1.5.0
+
+- Para clientes e notas, confira os nomes indicados em `api descrever`. Verifique o vínculo `process_id` antes de gravar uma nota.
+- Em conflitos de cadastro, preserve o recibo da saída 1. Em resposta incerta com saída 5, confira o lançamento e sua chave antes de qualquer reenvio. Não conte a preparação como conclusão.
+- Em pagamento, recebimento, estorno, alteração de papel, revogação de acesso ou convite e resumo por IA, use `--preparar`. Só depois da aprovação use `--confirmar --aprovacao UUID` com os mesmos dados.
+- Em `ged enviar` e `ged lote`, preserve o recibo privado e use `--retomar RECIBO` com os originais, ordem e metadados da primeira tentativa. Use um novo nome em `--recibo`. Em recibos antigos confira também os tipos MIME e IDs. Evite clientes sobrepostos em operações simultâneas de máquinas distintas.
+- O calendário do SaaS usa America/Recife. Eventos de dia inteiro começam e terminam à meia-noite local. Use aspas para caminhos com espaços.

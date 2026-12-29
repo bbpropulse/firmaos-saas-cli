@@ -4,7 +4,7 @@ from setuptools import find_namespace_packages, setup
 
 setup(
     name="firmaos-saas-cli",
-    version="1.4.0",
+    version="1.5.0",
     url="https://github.com/bbpropulse/firmaos-saas-cli",
     project_urls={
         "Downloads": "https://github.com/bbpropulse/firmaos-saas-cli/releases",
@@ -38,6 +38,7 @@ setup(
         "prompt-toolkit>=3.0,<4",
         "rich>=13,<16",
         "Pillow>=11.3",
+        "tzdata>=2024.1",
         "pywin32>=308; sys_platform == 'win32'",
     ],
     extras_require={"test": ["pytest>=8", "pytest-httpx>=0.33", "ruff>=0.11"]},

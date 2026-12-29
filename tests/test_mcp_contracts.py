@@ -1006,6 +1006,9 @@ def test_generic_batch_emits_receipt_before_exit(online, statuses, exit_code, ra
         ],
         "counts": {status: statuses.count(status) for status in set(statuses)},
     }
+    if "pending" in statuses:
+        result["items"][statuses.index("pending")]["approval_id"] = APPROVAL
+        result["approval_batches"] = [{"approval_ids": [APPROVAL]}]
     server.responses[name] = {"structuredContent": result} if raw else result
     response = CliRunner().invoke(
         entry.cli,
@@ -1064,7 +1067,10 @@ def test_generic_batch_shared_reason(online, alias, reason, code):
     }
     server.responses[name] = {
         "operation_id": alias,
-        "items": [{"index": 0, "idempotency_key": REQUEST, "status": "pending"}],
+        "items": [
+            {"index": 0, "idempotency_key": REQUEST, "status": "pending", "approval_id": APPROVAL}
+        ],
+        "approval_batches": [{"approval_ids": [APPROVAL]}],
     }
     cmd = ["executar", name, "--args", json.dumps(payload), "--preparar"]
     sim = invoke("--dry-run", *cmd, expected=code)

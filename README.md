@@ -4,18 +4,22 @@ Use o FirmaOS pelo terminal com sua própria conta. O login abre o navegador e o
 
 ## Instalação no Windows, macOS e Linux
 
-Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e execute no PowerShell ou no terminal. O comando abaixo instala a versão 1.4.0 isoladamente e permite que o uv obtenha o Python 3.13.
+Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e execute no PowerShell ou no terminal. O comando abaixo instala a versão 1.5.0 isoladamente e permite que o uv obtenha o Python 3.13.
 
 ```sh
-uv tool install --python 3.13 "https://github.com/bbpropulse/firmaos-saas-cli/releases/download/v1.4.0/firmaos_saas_cli-1.4.0-py3-none-any.whl"
+uv tool install --python 3.13 "https://github.com/bbpropulse/firmaos-saas-cli/releases/download/v1.5.0/firmaos_saas_cli-1.5.0-py3-none-any.whl"
 firmaos --version
 ```
 
-Se o shell não localizar o executável, rode `uv tool update-shell` e abra um terminal novo. Se já houver uma instalação pelo uv, acrescente `--force` ao comando de instalação. Consulte os [arquivos da versão e o manifesto SHA-256](https://github.com/bbpropulse/firmaos-saas-cli/releases/tag/v1.4.0) para instalação local. O pacote requer Python 3.11 ou posterior. Para instalar a partir das fontes, use `uv tool install --python 3.13 .` na pasta que contém `setup.py`.
+Se o shell não localizar o executável, rode `uv tool update-shell` e abra um terminal novo. Se já houver uma instalação pelo uv, acrescente `--force` ao comando de instalação. Consulte os [arquivos da versão e o manifesto SHA-256](https://github.com/bbpropulse/firmaos-saas-cli/releases/tag/v1.5.0) para instalação local. O pacote requer Python 3.11 ou posterior. Para instalar a partir das fontes, use `uv tool install --python 3.13 .` na pasta que contém `setup.py`.
 
 A instalação não transfere dados de escritórios. Os executáveis `firmaos`, `firmaos-saas-cli`, `firmaos-saas` e `cli-anything-firmaos` usam o mesmo cliente. O pacote inclui a [skill do FirmaOS](src/cli_anything/firmaos/skills/SKILL.md).
 
 No Windows, use uma pasta pessoal em NTFS. O CLI verifica a propriedade e as permissões dos arquivos privados e usa o cofre de credenciais do Windows para o OAuth. No macOS usa o Acesso às Chaves. No Linux, disponibilize o Secret Service da sessão gráfica. Onde estiver indicado 0600, no Windows use um arquivo de acesso restrito à sua conta, ao sistema e aos administradores. Não use diretórios compartilhados para recibos, credenciais ou arquivos de aprovação.
+
+## Atualização para 1.5.0
+
+Leia as [19 correções e orientações de retomada](docs/correcoes-1.5.0.md) antes de retomar lotes anteriores. Um conflito na escrita agora devolve código 1 e preserva o recibo. Se o resultado for incerto, confira a operação antes de repetir. Em notas e clientes, use os nomes indicados em `api descrever`.
 
 ## Comece por aqui
 
@@ -40,7 +44,7 @@ O comando `status` informa o estado local. Se `credentials_state` for `vault_unc
 
 ## Escolher o comando
 
-Veja a [referência de comandos](docs/comandos.md) e as [correções da versão 1.4.0](docs/correcoes-1.4.0.md).
+Veja a [referência de comandos](docs/comandos.md) e as [correções da versão 1.5.0](docs/correcoes-1.5.0.md).
 
 | Objetivo | Exemplo |
 | --- | --- |
@@ -90,6 +94,8 @@ Use JSON com uma lista de objetos ou JSONL com um objeto por linha. Este exemplo
 printf '%s\n' '{"body":{"title":"Conferir requerimento"},"idempotency_key":"tarefa-exemplo-01"}' \
   | firmaos --json --dry-run lote enviar v1.tasks.create - --preparar
 ```
+
+Para conferir a retomada do GED sem enviar o manifesto, use `firmaos --json --dry-run ged lote manifesto.jsonl --retomar anterior.json`. Guarde o recibo em uma pasta privada. Lotes simultâneos da mesma operação de clientes compartilham um bloqueio quando usam o mesmo escritório e a mesma pasta de recibos.
 
 O arquivo pode conter `body`, `path_parameters` e `idempotency_key` por item. Guarde chaves estáveis para a retomada. Os grupos têm até 100 itens e são divididos também por tamanho. Para telefones compartilhados em lotes de clientes, confira a opção `--justificativa`.
 

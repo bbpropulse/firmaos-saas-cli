@@ -30,6 +30,27 @@ def local_alias(alias):
     return _catalog()["aliases"].get(alias)
 
 
+def grouped_operation(name, data):
+    """Resolve a mixed read/write tool using its inner, typed action."""
+    group = re.fullmatch(r"processa_([a-z_]+)_v1", name)
+    request = data.get("request")
+    if not group or not isinstance(request, dict):
+        return None
+    action = request.get("action")
+    if action is None:
+        # A group with one Pydantic model can omit its constant action.
+        tool = _catalog()["tools"].get(name, {})
+        schema = tool.get("inputSchema", {})
+        field = schema.get("properties", {}).get("request", {})
+        if "discriminator" in field:
+            raise click.UsageError("Informe request.action para identificar a operação do grupo.")
+        model = schema.get("$defs", {}).get(field.get("$ref", "").split("/")[-1], field)
+        action = model.get("properties", {}).get("action", {}).get("const")
+    if isinstance(action, str):
+        return local_alias(f"v1.{group[1]}.{action}")
+    return None
+
+
 def local_route(method, template):
     return next(
         (

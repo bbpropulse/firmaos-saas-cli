@@ -10,6 +10,7 @@ from .core.batch_conflicts import check_batch_conflict
 from .core.business_rules import validate_business
 from .core.contracts import (
     effective_schema,
+    grouped_operation,
     local_alias,
     local_route,
     local_tool,
@@ -29,7 +30,7 @@ from .core.discovery import (
     operation_rows,
     search_direct,
 )
-from .core.mcp import Failure, unwrap
+from .core.mcp import Failure, receipt_payload, unwrap
 from .core.parameters import assign, check_write, fields, read_json, writing
 from .core.statements import STATEMENTS, statement_arguments
 from .exports import save_pipeline
@@ -226,6 +227,13 @@ _BY_REFERENCE = _APPOINTMENTS | {
     "restaurar_processo_da_lixeira",
     "aplicar_distribuicao_de_tarefas",
     "revisar_tarefa",
+    "registrar_pagamento_de_despesa",
+    "estornar_pagamento_de_despesa",
+    "registrar_recebimento_de_honorario",
+    "estornar_recebimento_de_honorario",
+    "alterar_papel_do_integrante",
+    "revogar_convite_ou_acesso",
+    "gerar_resumo_ia_do_processo",
 }
 _API_TOOLS = {"processa_read_api", "processa_write_api", "processa_delete_api"}
 _HISTORY_PATH = "/api/v1/office/timeline/hosted/migrations/upload-link"
@@ -378,18 +386,50 @@ def _apply_confirmation(name, spec, data, preparar, confirmar):
             data[key] = expected
 
 
+def _emit_outcome(obj, result, *, written, raw=False):
+    """MCP can carry an HTTP conflict inside a successful tools/call envelope."""
+    if written:
+        receipt = receipt_payload(unwrap(result, written=True) if raw else result)
+        if isinstance(receipt, dict) and (
+            receipt.get("http_status") == 409
+            or receipt.get("status")
+            in (
+                "conflict",
+                "financial_duplicate",
+                "financial_duplicate_changed",
+                "financial_duplicate_review_required",
+            )
+        ):
+            obj["emit"](result)
+            raise click.exceptions.Exit(1)
+    obj["emit"](result)
+
+
 def _dispatch(obj, name, data, preparar, confirmar, bruto=False):
     offline = obj["dry_run"]
     client = None if offline else obj["client"]()
     spec = local_tool(name) if offline else client.describe(name)
     _apply_confirmation(name, spec, data, preparar, confirmar)
+    grouped = grouped_operation(name, data)
+    written = grouped["mutating"] if grouped else writing(spec)
     if offline:
         result = simulation(name, data, confirmar)
         if name in _BY_REFERENCE:
-            result["preparar"] = preparar
+            result["preparar"] = not data.get("approval_id")
     else:
-        check_write(spec, confirmar or preparar)
+        if written:
+            check_write(spec, confirmar or preparar)
         validate_inputs(name, data, schema=spec["inputSchema"])
+    if grouped and written:
+        validate_write(
+            grouped,
+            data.get("idempotency_key"),
+            data.get("approval_id"),
+            preparar,
+            confirmar,
+            dry_run=offline,
+        )
+        validate_business(grouped["alias"], data["request"].get("payload"))
     validate_business(name, data.get("dados"))
     _validate_embedded(name, data, preparar, confirmar, offline)
     if offline:
@@ -408,7 +448,7 @@ def _dispatch(obj, name, data, preparar, confirmar, bruto=False):
         counts = check_batch_result(receipt, data["operation_id"], data["items"])
         obj["emit"](result)
         return raise_for_batch_errors(counts)
-    obj["emit"](result)
+    _emit_outcome(obj, result, written=written, raw=bruto)
 
 
 @click.command("executar")
@@ -577,7 +617,7 @@ def invoke_alias(
             + ", ".join(spec.get("ferramentas", [])),
             4,
         )
-    obj["emit"](client.call(tool, args))
+    _emit_outcome(obj, client.call(tool, args), written=spec["mutating"])
 
 
 # Named shortcuts are convenience wrappers. The dynamic catalog remains authoritative.

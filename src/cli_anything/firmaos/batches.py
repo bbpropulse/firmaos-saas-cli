@@ -7,13 +7,20 @@ import json
 import re
 import sys
 from collections import Counter
+from contextlib import nullcontext
 from pathlib import Path
 from uuid import UUID, uuid4
 
 import click
+from filelock import FileLock, Timeout
 
 from .batch_receipts import _save, journal, receipt_directory, receipt_option
-from .core.batch_checks import check_batch_result, normalize_reason, raise_for_batch_errors
+from .core.batch_checks import (
+    check_batch_result,
+    check_saved_groups,
+    normalize_reason,
+    raise_for_batch_errors,
+)
 from .core.batch_conflicts import check_batch_conflict
 from .core.business_rules import validate_business
 from .core.contracts import local_alias, valid_key
@@ -409,21 +416,40 @@ def submit_batches(mcp, operation, records, *, prepare=False, reason=None, size=
         "batches": [],
     }
     with journal(mcp, report, receipt) as save:
-        save_page, before_page = _bind_client_keys(report, fixed, size, records, items, save)
-        _send_pages(mcp, fixed, pages, report, save_page, before_page=before_page)
+        # Serialize automatic client-key allocation from the first index read to
+        # the last committed page, including receipts outside the CLI directory.
+        guard = nullcontext()
+        if operation in _CLIENT_BATCH and not prepare:
+            path = receipt_directory() / f".{operation}.{report['office_id']}.lock"
+            guard = FileLock(path, mode=0o600, timeout=0)
+        try:
+            with guard:
+                save_page, before_page = _bind_client_keys(
+                    report, fixed, size, records, items, save
+                )
+                _send_pages(mcp, fixed, pages, report, save_page, before_page=before_page)
+        except Timeout:
+            raise click.UsageError(
+                "Já existe um lote de clientes em andamento neste escritório. "
+                "Aguarde e confira o recibo antes de repetir."
+            ) from None
     return report
 
 
 def _send_pages(mcp, fixed, pages, report, save, *, before_page=None):
     operation = fixed["operation_id"]
     counts = Counter()
+    pending_ids = set()
     for number, page in enumerate(pages, 1):
         if before_page:
             before_page(page)
         try:
             result = mcp.call(_BATCH, {**fixed, "items": page})
-            counts.update(check_batch_result(result, operation, page))
+            counts.update(check_batch_result(result, operation, page, seen=pending_ids))
         except click.ClickException as exc:
+            if exc.exit_code == 5:
+                report["needs_review"] = True
+                report["unconfirmed_keys"] = [row["idempotency_key"] for row in page]
             exc.message = f"Falha no lote {number}. Confira o progresso e repita a mesma entrada e chaves. {exc.format_message()}"
             raise
         groups = result.get("approval_batches", [])
@@ -451,6 +477,9 @@ def _ids(value):
 
 
 def _select(data, group):
+    operation = None
+    if isinstance(data, dict) and ("items" in data or "batches" in data):
+        operation = check_saved_groups(data)
     if isinstance(data, dict) and "approval_batches" in data:
         groups = data["approval_batches"]
         if not isinstance(groups, list) or not groups:
@@ -462,7 +491,7 @@ def _select(data, group):
         data = groups[(group or 1) - 1]
     elif group is not None:
         raise click.UsageError("--grupo exige o recibo com approval_batches.")
-    return _ids(data.get("approval_ids") if isinstance(data, dict) else data)
+    return _ids(data.get("approval_ids") if isinstance(data, dict) else data), operation
 
 
 def _checked_digest(value):
@@ -471,12 +500,18 @@ def _checked_digest(value):
     return value
 
 
-def _validate_pages(ids, pages, expected):
+def _validate_pages(ids, pages, expected, operation=None):
     if not isinstance(pages, list) or not pages or len(pages) > len(ids):
         raise click.ClickException("Apresente a revisão completa de todas as páginas.")
     found = []
     for index, page in enumerate(pages):
         page = object_result(page)
+        if index == 0 and operation is None:
+            operation = page.get("operation_id")
+        if page.get("operation_id") != operation:
+            raise Failure(
+                "A operação da revisão diverge do lote. Consulte as aprovações novamente.", 5
+            )
         if (
             page.get("manifest_digest") != expected
             or page.get("total") != len(ids)
@@ -485,7 +520,13 @@ def _validate_pages(ids, pages, expected):
             or not page["items"]
         ):
             raise click.ClickException("A revisão está incompleta ou o manifesto mudou.")
-        found += [object_result(item).get("id") for item in page["items"]]
+        for item in page["items"]:
+            item = object_result(item)
+            if item.get("operation_id", operation) != operation:
+                raise Failure(
+                    "O item pertence a outra operação. Consulte as aprovações novamente.", 5
+                )
+            found.append(item.get("id"))
         cursor = len(found) if index + 1 < len(pages) else None
         if page.get("next_offset") != cursor:
             raise click.ClickException("Paginação inconsistente. Confira a revisão novamente.")
@@ -498,7 +539,7 @@ def _validate_pages(ids, pages, expected):
         raise click.ClickException("Os itens conferidos não correspondem ao lote.")
 
 
-def review_batch(mcp, ids):
+def review_batch(mcp, ids, operation=None):
     if dry_run():
         return {"dry_run": True, "tool": "processa_review_approval_batch", "count": len(ids)}
     pages = []
@@ -518,15 +559,18 @@ def review_batch(mcp, ids):
             raise click.ClickException("O MCP devolveu uma continuação inválida.")
         offset = cursor
     expected = _checked_digest(page.get("manifest_digest"))
-    _validate_pages(ids, pages, expected)
-    return {"approval_ids": ids, "manifest_digest": expected, "pages": pages}
+    _validate_pages(ids, pages, expected, operation)
+    review = {"approval_ids": ids, "manifest_digest": expected, "pages": pages}
+    if page.get("operation_id"):
+        review["operation_id"] = page["operation_id"]
+    return review
 
 
 def _reviewed(data):
     data = object_result(data)
     ids = _ids(data.get("approval_ids"))
     expected = _checked_digest(data.get("manifest_digest"))
-    _validate_pages(ids, data.get("pages"), expected)
+    _validate_pages(ids, data.get("pages"), expected, data.get("operation_id"))
     return ids, expected
 
 
@@ -603,8 +647,8 @@ def send(operacao, entrada, preparar, confirmar, tamanho, justificativa, recibo)
 @click.option("--grupo", type=click.IntRange(min=1), help="Grupo do recibo, a partir de 1.")
 def review(entrada, grupo):
     """Leia um recibo ou lista de IDs e apresente todas as páginas da prévia."""
-    ids = _select(read_input(entrada), grupo)
-    emit(review_batch(client(), ids))
+    ids, operation = _select(read_input(entrada), grupo)
+    emit(review_batch(client(), ids, operation))
 
 
 @lote.command("decidir")

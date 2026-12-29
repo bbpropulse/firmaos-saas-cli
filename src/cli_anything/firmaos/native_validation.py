@@ -3,7 +3,7 @@
 import gzip
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from functools import lru_cache
 from importlib.resources import files
 from itertools import pairwise
@@ -11,13 +11,9 @@ from pathlib import Path
 
 import click
 
-from .core.business_rules import (
-    check_event_period,
-    check_process_create,
-    check_process_update,
-    project_revisions,
-)
+from .core.business_rules import office_today, project_revisions, validate_business
 from .core.contracts import local_route, profile_operation, validation_error
+from .native_receipts import check_upload
 
 _OFFICE = "/api/v1/office/"
 _ASAAS = _OFFICE + "finance/hosted-asaas"
@@ -44,6 +40,12 @@ def _archive_contract(operation):
 def session_contract(method, path, operation):
     """Complete contracts for the hosted session without changing the OAuth catalog."""
     operation = catalog()["session_operations"].get(f"{method} {path}", operation)
+    if (method, path) == ("POST", _OFFICE + "fee-payments"):
+        # SaaS requires the hosted variant of the shared API union.
+        request = operation["requestBody"]
+        schema = {"$ref": "#/components/schemas/HostedFeePaymentCreate"}
+        content = {"application/json": {"schema": schema}}
+        return {**operation, "requestBody": {**request, "content": content}}
     if method == "POST" and path in _CRM_ARCHIVE:
         return _archive_contract(operation)
     if (method, path) == ("GET", _EVENTS):
@@ -116,6 +118,37 @@ def parse_uploads(arquivo):
     return parts
 
 
+def _check_client(body):
+    if (birth := body.get("birth_date")) and date.fromisoformat(birth) > office_today():
+        raise click.UsageError("A data de nascimento não pode ser futura.")
+    phone = body.get("phone")
+    if (
+        phone
+        and phone.strip()
+        and not re.fullmatch(r"[0-9]{10,11}", re.sub(r"[\s()+.-]", "", phone))
+    ):
+        raise click.UsageError("Informe phone com DDD e 10 ou 11 dígitos.")
+
+
+def _check_note(body, *, create):
+    if create and not (body.get("client_id") or body.get("process_id")):
+        raise click.UsageError("Vincule a nota com client_id ou process_id.")
+    title = body.get("title")
+    if title is not None and (not 1 <= len(title.strip()) <= 255 or "\x00" in title):
+        raise click.UsageError("Informe título da nota com até 255 caracteres.")
+    content = body.get("content")
+    if content is not None and (not content.strip() or len(content) > 20000 or "\x00" in content):
+        raise click.UsageError("Informe conteúdo da nota com até 20.000 caracteres.")
+
+
+def _check_task_period(body):
+    # Partial edits are compared with the current record on the server.
+    if body.get("start_at") is not None and body.get("due_at") is not None:
+        start, due = (datetime.fromisoformat(body[key].upper()) for key in ("start_at", "due_at"))
+        if start > due:
+            raise click.UsageError("O início da tarefa não pode ser posterior ao prazo de entrega.")
+
+
 def check_session_options(method, path, operation, params, body, key):
     if key is not None:
         if not accepts_session_key(method, path):
@@ -124,12 +157,20 @@ def check_session_options(method, path, operation, params, body, key):
                 "Consulte em 'api descrever' se o contrato pede um identificador no corpo."
             )
         _parameters(operation, "header", {"Idempotency-Key": key}, "--chave UUID")
-    if (method, path) in {("POST", _EVENTS), ("PUT", _EVENTS + "/{event_id}")}:
-        check_event_period(body)
-    if (method, path) == ("POST", _OFFICE + "processes"):
-        check_process_create(body)
-    if (method, path) == ("PUT", _OFFICE + "processes/{process_id}"):
-        check_process_update(body)
+    if isinstance(body, dict):
+        if profile := local_route(method, path):
+            validate_business(profile["alias"], body)
+        if (method, path) in {("POST", _OFFICE + "tasks"), ("PUT", _OFFICE + "tasks/{task_id}")}:
+            _check_task_period(body)
+        if (method, path) in {
+            ("POST", _OFFICE + "clients"),
+            ("PUT", _OFFICE + "clients/{client_id}"),
+        }:
+            _check_client(body)
+        if (method, path) in {("POST", _OFFICE + "notes"), ("PUT", _OFFICE + "notes/{note_id}")}:
+            _check_note(body, create=method == "POST")
+        if method == "POST":
+            check_upload(path, body)
     if (method, path) == ("GET", _EVENTS):
         span = date.fromisoformat(params["end"]) - date.fromisoformat(params["start"])
         if not 0 <= span.days <= 366:
@@ -159,8 +200,29 @@ def catalog():
     )
 
 
-def _check(schema, value, option):
-    document = {"components": {"schemas": catalog()["schemas"]}, **schema}
+def _session_schema(schema):
+    """Close fixed record types without changing the shared MCP schemas or free maps."""
+    if isinstance(schema, list):
+        return [_session_schema(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    result = {name: _session_schema(value) for name, value in schema.items()}
+    if schema.get("type") == "object" and schema.get("properties"):
+        result.setdefault("additionalProperties", False)
+    return result
+
+
+@lru_cache(maxsize=1)
+def _session_models():
+    return _session_schema(catalog()["schemas"])
+
+
+def _check(schema, value, option, *, session=False):
+    models = _session_models() if session else catalog()["schemas"]
+    document = {
+        "components": {"schemas": models},
+        **(_session_schema(schema) if session else schema),
+    }
     error = validation_error(document, value)
     if error is None:
         return
@@ -237,7 +299,16 @@ def _parameters(operation, location, values, option, profile=None):
 
 
 def validate_request(
-    operation, path, query, body, *, form=None, files=(), profile=None, has_json=False
+    operation,
+    path,
+    query,
+    body,
+    *,
+    form=None,
+    files=(),
+    profile=None,
+    has_json=False,
+    session=False,
 ):
     if profile:
         operation = profile_operation(operation, profile, catalog())
@@ -256,7 +327,7 @@ def validate_request(
                     "O contrato exige --corpo JSON. Consulte firmaos api descrever."
                 )
         else:
-            _check(content["application/json"]["schema"], body, "--corpo")
+            _check(content["application/json"]["schema"], body, "--corpo", session=session)
     elif "multipart/form-data" in content:
         schema = content["multipart/form-data"]["schema"]
         if "$ref" in schema:
