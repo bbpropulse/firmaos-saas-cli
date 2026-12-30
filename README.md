@@ -219,3 +219,7 @@ uv build
 ```
 
 Os testes do serviço hospedado e a geração de contratos usam uma árvore de desenvolvimento separada. A distribuição contém os catálogos e os módulos do terminal necessários para operar o cliente. Consulte a [cobertura](docs/paridade.md) e os [termos do CLI](LICENSE). A interface do terminal interativo vem do [CLI-Anything](https://github.com/HKUDS/CLI-Anything), com a [licença Apache 2.0](CLI-ANYTHING-LICENSE).
+
+### Conferir os instaladores publicados
+
+Depois de atualizar a página e os anexos da versão, execute [Verificar downloads publicados](https://github.com/bbpropulse/firmaos-saas-cli/actions/workflows/downloads.yml) no GitHub Actions. O teste abre o guia em Chromium, Firefox e WebKit e compara os três downloads com os arquivos gerados por `python installers/package.py`. Ele não executa os arquivos baixados nem acessa um escritório.
