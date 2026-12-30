@@ -38,3 +38,59 @@ jobs:
       - name: Reinstalar das fontes
         run: python -c "import glob, subprocess, sys; subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--force-reinstall', '--no-deps', *glob.glob('dist/*.tar.gz')])"
       - run: firmaos --json --dry-run status
+
+  installer:
+    name: Instalador / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Gerar os anexos da versão
+        run: python installers/package.py
+      - name: Instalar e atualizar no Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:UV_TOOL_BIN_DIR = Join-Path $env:RUNNER_TEMP 'Perfil com espaços\bin'
+          $env:UV_TOOL_DIR = Join-Path $env:RUNNER_TEMP 'Perfil com espaços\tools'
+          $env:FIRMAOS_CLI_HOME = Join-Path $env:RUNNER_TEMP 'Perfil com espaços\dados'
+          $env:PATH = "$env:WINDIR\System32;$env:WINDIR;$env:WINDIR\System32\WindowsPowerShell\v1.0"
+          $folder = Join-Path $env:RUNNER_TEMP 'Meus downloads'
+          New-Item -ItemType Directory -Path $folder | Out-Null
+          Copy-Item dist/installers/instalar-windows.cmd $folder
+          foreach ($attempt in 1..2) {
+            & "$folder\instalar-windows.cmd"
+            if ($LASTEXITCODE -ne 0) { throw 'Falha no instalador do Windows' }
+            $exe = Join-Path $env:UV_TOOL_BIN_DIR 'firmaos.exe'
+            if ((& $exe --version) -ne 'firmaos-saas-cli, version 1.5.0') { throw 'Versão incorreta' }
+            & $exe --json --dry-run status
+            if ($LASTEXITCODE -ne 0) { throw 'Falha na consulta local' }
+          }
+      - name: Instalar e atualizar no macOS e no Linux
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist/installers
+          shasum -a 256 -c SHA256SUMS-installers
+          export HOME="$RUNNER_TEMP/Meu perfil"
+          export SHELL=/bin/bash PATH=/usr/bin:/bin:/usr/sbin:/sbin
+          mkdir -p "$HOME/Meus downloads"
+          file=instalar-linux.sh
+          if [ "$RUNNER_OS" = macOS ]; then file=instalar-macos.command; fi
+          cp "$file" "$HOME/Meus downloads/$file"
+          for attempt in 1 2; do
+            sh "$HOME/Meus downloads/$file"
+            test "$("$HOME/.local/bin/firmaos" --version)" = 'firmaos-saas-cli, version 1.5.0'
+            "$HOME/.local/bin/firmaos" --json --dry-run status
+          done

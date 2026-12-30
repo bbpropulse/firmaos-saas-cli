@@ -4,6 +4,18 @@ Use o FirmaOS pelo terminal com sua própria conta. O login abre o navegador e o
 
 ## Instalação no Windows, macOS e Linux
 
+Acesse a [página de instalação do FirmaOS](https://app.firmaos.com.br/cli) ou baixe o instalador da sua plataforma na [versão 1.5.0 no GitHub](https://github.com/bbpropulse/firmaos-saas-cli/releases/tag/v1.5.0). Execute-o com sua conta de usuário. Para atualizar, execute o instalador novamente.
+
+| Plataforma | Download | Como executar |
+|---|---|---|
+| Windows | [instalar-windows.cmd](https://github.com/bbpropulse/firmaos-saas-cli/releases/download/v1.5.0/instalar-windows.cmd) | Abra a pasta Downloads e dê dois cliques no arquivo. |
+| macOS | [instalar-macos.command](https://github.com/bbpropulse/firmaos-saas-cli/releases/download/v1.5.0/instalar-macos.command) | No Terminal, execute `sh "$HOME/Downloads/instalar-macos.command"`. |
+| Linux | [instalar-linux.sh](https://github.com/bbpropulse/firmaos-saas-cli/releases/download/v1.5.0/instalar-linux.sh) | Na pasta do download, abra o terminal e execute `sh instalar-linux.sh`. |
+
+Os instaladores usam o uv, obtêm o Python 3.13 quando necessário e conferem o SHA-256 do pacote do CLI antes da instalação. Você pode conferir os arquivos em `SHA256SUMS-installers` na mesma versão. Ao concluir, abra um novo terminal e execute `firmaos --version` e `firmaos login`. Se o computador tiver restrições a scripts, consulte o administrador ou use a instalação manual abaixo.
+
+### Instalação manual
+
 Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e execute no PowerShell ou no terminal. O comando abaixo instala a versão 1.5.0 isoladamente e permite que o uv obtenha o Python 3.13.
 
 ```sh
