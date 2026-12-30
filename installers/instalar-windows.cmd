@@ -12,7 +12,11 @@ set "ERRORLEVEL="
   "$work = $null;" ^
   "function Download-Checked($url, $file, $expected) {" ^
   "  Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $file -TimeoutSec 180;" ^
-  "  if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash -ne $expected) {" ^
+  "  $sha = [Security.Cryptography.SHA256]::Create();" ^
+  "  $stream = [IO.File]::OpenRead($file);" ^
+  "  try { $actual = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '') }" ^
+  "  finally { $stream.Dispose(); $sha.Dispose() }" ^
+  "  if ($actual -ne $expected) {" ^
   "    throw ('Falha de integridade SHA-256 em ' + [IO.Path]::GetFileName($file) + '. Baixe novamente pelo GitHub oficial.');" ^
   "  }" ^
   "}" ^
@@ -42,7 +46,8 @@ set "ERRORLEVEL="
   "  if (!$uv) {" ^
   "    $zip = Join-Path $work 'uv.zip';" ^
   "    Download-Checked ('https://github.com/astral-sh/uv/releases/download/' + $uvVersion + '/uv-' + $target + '-pc-windows-msvc.zip') $zip $uvHash;" ^
-  "    Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $work 'uv');" ^
+  "    Add-Type -AssemblyName System.IO.Compression.FileSystem;" ^
+  "    [IO.Compression.ZipFile]::ExtractToDirectory($zip, (Join-Path $work 'uv'));" ^
   "    $uv = Join-Path $work 'uv\uv.exe';" ^
   "  }" ^
   "  Write-Host '[3/3] Instalando o CLI em um ambiente isolado...';" ^
